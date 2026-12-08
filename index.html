@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satyam Study Hub 2.0</title>
+<style>
+:root{
+--blue:#1264df;--light:#eaf2ff;--bg:#f4f7ff;
+--card:#fff;--text:#182944;--muted:#687993;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);transition:.3s}
+header{
+background:linear-gradient(120deg,#073c9c,#168dff);
+color:white;padding:27px 18px;border-radius:0 0 27px 27px;
+animation:appear .7s ease
+}
+header h1{font-size:27px;margin:0}
+header p{margin:9px 0 0}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:var(--card);position:sticky;top:0;z-index:10}
+nav button{border:0;border-radius:20px;background:var(--light);color:var(--blue);padding:11px 14px;white-space:nowrap;font-weight:bold}
+main{max-width:950px;margin:auto;padding:15px}
+.card,.subject,.topic{
+background:var(--card);border-radius:17px;padding:17px;
+box-shadow:0 5px 18px #173c7312;margin:12px 0;
+}
+h2{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.subject{border:0;text-align:left;color:var(--text);font-size:16px;font-weight:bold;cursor:pointer;transition:.2s}
+.subject:hover{transform:translateY(-4px)}
+.subject span{display:block;font-size:30px;margin-bottom:9px}
+.action{background:var(--blue);color:white;border:0;padding:12px 17px;border-radius:11px;margin:5px;cursor:pointer;font-weight:bold}
+.secondary{background:var(--light);color:var(--blue);border:0;padding:11px 14px;border-radius:10px;margin:4px;cursor:pointer}
+input,textarea,select{width:100%;padding:13px;border:1px solid #ccd9ed;border-radius:11px;margin:8px 0;font-size:15px}
+.topic{border:1px solid #e2eafa}
+.small{font-size:13px;color:var(--muted)}
+.progress{height:12px;background:#dce8fa;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:#1385ff;transition:width .4s}
+.badge{display:inline-block;background:#e3efff;color:#0757c4;border-radius:20px;padding:5px 10px;font-size:12px}
+#clock{text-align:center;font-size:42px;font-weight:bold;padding:18px}
+footer{text-align:center;padding:25px;color:var(--muted)}
+body.dark{--bg:#101a2b;--card:#1e2d43;--text:#f1f5ff;--muted:#b8c7db;--light:#263e60}
+body.dark nav{background:#1e2d43}
+body.dark input,body.dark textarea{background:#263e60;color:white}
+@keyframes appear{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<header>
+<h1>📘 Satyam Study Hub</h1>
+<p>Learn • Practice • Achieve</p>
+<p>B.E. First Year | Computer Science Engineering</p>
+</header>
+<nav>
+<button onclick="home()">🏠 Home</button>
+<button onclick="subjects()">📚 Subjects</button>
+<button onclick="searchPage()">🔍 Search</button>
+<button onclick="notesPage()">📝 Notes</button>
+<button onclick="importantPage()">⭐ Important</button>
+<button onclick="dashboard()">📊 Progress</button>
+<button onclick="planner()">📅 Planner</button>
+<button onclick="timer()">⏱️ Timer</button>
+<button onclick="settings()">⚙️ Settings</button>
+</nav>
+<main id="app"></main>
+<footer>Satyam Study Hub 2.0 • Keep Learning 🚀</footer>
+
+<script>
+const data={
+Mathematics:[
+["Matrices","A matrix is a rectangular arrangement of numbers in rows and columns.","Define matrix. Explain types of matrices.","A rectangular arrangement of numbers in rows and columns is called a matrix."],
+["Differential Calculus","Differentiation measures the rate of change of a function.","Define differentiation. Find derivative of x².","The derivative of x² is 2x."],
+["Successive Differentiation","Repeated differentiation is called successive differentiation.","What is nth derivative?","It is the derivative obtained after differentiating a function n times."],
+["Multiple Integrals","Integration involving more than one variable is called multiple integration.","Define double integration.","Double integration is integration performed with respect to two variables."],
+["Gamma Function","Gamma function extends the factorial function. Γ(n)=(n-1)! for positive integers.","Find Γ(6).","Γ(6)=5!=120."],
+["Maxima and Minima","Maximum is the highest value and minimum is the lowest value of a function.","What are maxima and minima?","They represent the highest and lowest values of a function."],
+["Jacobian","Jacobian is a determinant used in transformation of variables.","Define Jacobian.","It is the determinant of first-order partial derivatives."]
+],
+Physics:[
+["Quantum Mechanics","Quantum mechanics studies the behaviour of microscopic particles.","What is quantum mechanics?","It is the branch of physics that studies microscopic particles."],
+["Schrödinger Equation","It describes the quantum state of a particle.","What is the Schrödinger equation?","It is a fundamental equation used to describe the quantum state of a system."],
+["Electromagnetic Field Theory","It studies electric and magnetic fields.","Define electromagnetic field.","It is a physical field produced by electric charges and currents."],
+["Wave Optics","Wave optics explains light through wave properties.","Define diffraction.","Diffraction is the bending and spreading of waves around obstacles."],
+["Fiber Optics and Laser","Optical fibres transmit light signals. LASER means Light Amplification by Stimulated Emission of Radiation.","What is optical fibre?","A thin transparent fibre that guides light."],
+["Superconductors and Nanomaterials","Superconductors show zero electrical resistance below a critical temperature.","What is superconductivity?","It is the phenomenon of zero electrical resistance below a critical temperature."]
+],
+"Computer Science":[
+["Computer Fundamentals","A computer accepts data, processes it and gives output.","Define computer.","A computer is an electronic device that processes data."],
+["Hardware and Software","Hardware means physical parts; software means programs.","Differentiate hardware and software.","Hardware is tangible; software consists of instructions."],
+["Operating System","An operating system manages computer resources.","Give examples of operating systems.","Windows, Linux and Android."],
+["Programming Languages","Languages used to give instructions to computers.","What is programming?","Writing instructions for a computer is called programming."],
+["HTML","HTML stands for HyperText Markup Language.","What is HTML used for?","It is used to structure web pages."],
+["CSS","CSS stands for Cascading Style Sheets.","What is CSS?","CSS is used to style web pages."],
+["JavaScript","JavaScript adds interaction to web pages.","What is JavaScript?","It is a programming language used to create interactive web pages."]
+],
+PPS:[
+["Problem Solving","Problem solving means finding a logical solution.","What is problem solving?","It is the process of finding a solution to a problem."],
+["Algorithm","An algorithm is a finite step-by-step procedure.","Define algorithm.","A sequence of finite steps to solve a problem."],
+["Flowchart","A flowchart represents an algorithm graphically.","What is a flowchart?","A graphical representation of a process."],
+["Introduction to C","C is a general-purpose programming language.","Who developed C?","Dennis Ritchie developed C."],
+["Variables and Data Types","Variables store data. Examples: int, float, char.","What is a variable?","A named memory location used to store data."],
+["Operators","Operators perform mathematical and logical operations.","Name arithmetic operators.","+, -, *, / and %."],
+["Conditional Statements","if, if-else and switch are used for decisions.","Name conditional statements in C.","if, if-else and switch."],
+["Loops","for, while and do-while repeat instructions.","Name the loops in C.","for, while and do-while."],
+["Arrays","An array stores multiple values of the same type.","Define array.","A collection of same-type elements."],
+["Functions","A function is a reusable block of code.","What is a function?","A named block of code that performs a task."]
+]
+};
+
+let done=JSON.parse(localStorage.getItem("doneV2")||"[]");
+let tasks=JSON.parse(localStorage.getItem("tasksV2")||"[]");
+let totalScore=Number(localStorage.getItem("scoreV2")||0);
+let current="",quizIndex=0,quizScore=0;
+let seconds=1500,clockInterval=null;
+
+function save(){
+localStorage.setItem("doneV2",JSON.stringify(done));
+localStorage.setItem("tasksV2",JSON.stringify(tasks));
+localStorage.setItem("scoreV2",totalScore);
+}
+function show(html){document.getElementById("app").innerHTML=html}
+function home(){
+show(`<div class="card"><span class="badge">VERSION 2.0</span>
+<h2>Welcome to Satyam Study Hub 👋</h2>
+<p>Your personal learning platform. Study smart and achieve your goals!</p>
+<p class="small">B.E. First Year | CSE</p></div>
+<div class="grid">
+<button class="subject" onclick="subjects()"><span>📚</span>Subjects</button>
+<button class="subject" onclick="searchPage()"><span>🔍</span>Search Topics</button>
+<button class="subject" onclick="notesPage()"><span>📝</span>Study Notes</button>
+<button class="subject" onclick="importantPage()"><span>⭐</span>Important Questions</button>
+<button class="subject" onclick="startQuiz()"><span>🧠</span>Quiz Practice</button>
+<button class="subject" onclick="dashboard()"><span>📊</span>My Progress</button>
+<button class="subject" onclick="planner()"><span>📅</span>Study Planner</button>
+<button class="subject" onclick="timer()"><span>⏱️</span>Study Timer</button>
+</div>
+<div class="card"><h2>🌟 Daily Motivation</h2>
+<p>Success is the sum of small efforts repeated every day.</p>
+<p>छोटी-छोटी मेहनत ही बड़ी सफलता बनाती है।</p></div>`);
+}
+function subjects(){
+let icons=["📐","⚛️","💻","🧩"],names=Object.keys(data);
+show(`<h2>📚 My Subjects</h2><div class="grid">`+
+names.map((s,i)=>`<button class="subject" onclick="chapters('${s}')"><span>${icons[i]}</span>${s}<p class="small">${data[s].length} Topics</p></button>`).join("")+
+`</div>`);
+}
+function chapters(s){
+current=s;
+show(`<button class="secondary" onclick="subjects()">← Back</button><h2>${s}</h2>
+<input id="filter" placeholder="Search chapter..." oninput="filterChapters()">
+<div id="chapterList">${data[s].map((t,i)=>`<div class="topic" data-title="${t[0].toLowerCase()}">
+<b>${i+1}. ${t[0]}</b><p>${t[1]}</p>
+<button class="action" onclick="readTopic('${s}',${i})">Read More</button>
+<button class="secondary" onclick="markDone('${s}-${i}')">${done.includes(s+"-"+i)?"✓ Completed":"Mark Done"}</button>
+</div>`).join("")}</div>`);
+}
+function filterChapters(){
+let q=document.getElementById("filter").value.toLowerCase();
+document.querySelectorAll("#chapterList .topic").forEach(el=>el.style.display=el.dataset.title.includes(q)?"block":"none");
+}
+function readTopic(s,i){
+let t=data[s][i];
+show(`<button class="secondary" onclick="chapters('${s}')">← Back</button>
+<div class="card"><span class="badge">${s}</span><h2>${t[0]}</h2>
+<h3>📖 Explanation</h3><p>${t[1]}</p>
+<h3>⭐ Important Question</h3><p>${t[2]}</p>
+<h3>✅ Answer</h3><p>${t[3]}</p>
+<button class="action" onclick="markDone('${s}-${i}')">Mark as Completed</button></div>`);
+}
+function markDone(k){
+if(!done.includes(k))done.push(k);
+save();
+if(current)chapters(current);else dashboard();
+}
+function searchPage(){
+show(`<h2>🔍 Search Everything</h2>
+<input id="globalSearch" placeholder="Type a topic or subject..." oninput="searchAll()">
+<div id="searchResults"></div>`);
+}
+function searchAll(){
+let q=document.getElementById("globalSearch").value.toLowerCase();
+let results=[];
+Object.keys(data).forEach(s=>data[s].forEach((t,i)=>{
+if((t[0]+" "+t[1]+" "+s).toLowerCase().includes(q)&&q)
+results.push(`<div class="topic"><b>${s} — ${t[0]}</b><p class="small">${t[1]}</p><button class="action" onclick="readTopic('${s}',${i})">Open</button></div>`);
+}));
+document.getElementById("searchResults").innerHTML=results.length?results.join(""):(q?"No topics found. Try another word.":"");
+}
+function notesPage(){
+show(`<h2>📝 Study Notes</h2><p>Select a subject to read its notes.</p>
+<div class="grid">${Object.keys(data).map(s=>`<button class="subject" onclick="chapters('${s}')">${s} →</button>`).join("")}</div>`);
+}
+function importantPage(){
+let html=`<h2>⭐ Important Questions</h2>`;
+Object.keys(data).forEach(s=>{
+html+=`<div class="card"><h3>${s}</h3>`;
+data[s].forEach((t,i)=>html+=`<div class="topic"><b>${i+1}. ${t[2]}</b><p class="small">${t[3]}</p></div>`);
+html+=`</div>`;
+});
+show(html);
+}
+function dashboard(){
+let total=Object.values(data).reduce((a,b)=>a+b.length,0);
+let pct=Math.round(done.length/total*100);
+show(`<h2>📊 My Progress</h2>
+<div class="card"><h3>Completed Chapters</h3><h2>${done.length} / ${total}</h2>
+<div class="progress"><div style="width:${pct}%"></div></div><p>${pct}% completed</p></div>
+<div class="card"><h3>🏆 Quiz Points</h3><h2>${totalScore}</h2></div>
+<button class="action" onclick="subjects()">Continue Learning</button>`);
+}
+function planner(){
+show(`<h2>📅 Daily Study Planner</h2><div class="card">
+<input id="taskInput" placeholder="Write your study task">
+<button class="action" onclick="addTask()">Add Task +</button></div><div id="tasks"></div>`);
+renderTasks();
+}
+function addTask(){
+let v=document.getElementById("taskInput").value.trim();
+if(!v)return;
+tasks.push({text:v,done:false});save();planner();
+}
+function renderTasks(){
+let el=document.getElementById("tasks");if(!el)return;
+el.innerHTML=tasks.length?"":"<p>No tasks added yet.</p>";
+tasks.forEach((t,i)=>el.innerHTML+=`<div class="card">
+<label><input type="checkbox" style="width:auto" ${t.done?"checked":""} onchange="toggleTask(${i})">
+<span style="${t.done?"text-decoration:line-through":""}">${t.text}</span></label>
+<button class="secondary" onclick="deleteTask(${i})">Delete</button></div>`);
+}
+function toggleTask(i){tasks[i].done=!tasks[i].done;save();planner()}
+function deleteTask(i){tasks.splice(i,1);save();planner()}
+function timer(){
+clearInterval(clockInterval);clockInterval=null;
+show(`<h2>⏱️ Focus Timer</h2><div class="card">
+<p class="small" style="text-align:center">25 Minute Focus Session</p>
+<div id="clock">25:00</div><div style="text-align:center">
+<button class="action" onclick="startTimer()">Start</button>
+<button class="secondary" onclick="pauseTimer()">Pause</button>
+<button class="secondary" onclick="resetTimer()">Reset</button>
+</div></div>`);
+updateClock();
+}
+function updateClock(){
+let el=document.getElementById("clock");if(el)el.textContent=
+String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+}
+function startTimer(){
+if(clockInterval)return;
+clockInterval=setInterval(()=>{
+if(seconds>0){seconds--;updateClock()}
+else{pauseTimer();alert("Study session completed! Great work.");}
+},1000);
+}
+function pauseTimer(){clearInterval(clockInterval);clockInterval=null}
+function resetTimer(){pauseTimer();seconds=1500;updateClock()}
+
+const questions=[
+["What is the full form of CPU?",["Central Processing Unit","Computer Power Unit","Control Program Unit"],0],
+["HTML is used for?",["Styling","Structure of web pages","Database"],1],
+["Derivative of x²?",["x","2x","x³"],1],
+["Which is a C loop?",["for","repeat","foreach"],0],
+["Γ(6) equals?",["24","120","720"],1],
+["Who developed C?",["Dennis Ritchie","James Gosling","Bjarne Stroustrup"],0],
+["Which symbol ends a C statement?",[";",":","."],0],
+["Diffraction is related to?",["Wave optics","Thermodynamics","Mechanics"],0],
+["Which is an operating system?",["Linux","HTML","CSS"],0],
+["Which data type stores an integer in C?",["int","float","char"],0]
+];
+function startQuiz(){quizIndex=0;quizScore=0;showQuestion()}
+function showQuestion(){
+if(quizIndex>=questions.length){
+totalScore+=quizScore;save();
+show(`<div class="card"><h2>🎉 Quiz Completed!</h2><h3>Your Score: ${quizScore}/${questions.length}</h3>
+<button class="action" onclick="startQuiz()">Play Again</button>
+<button class="secondary" onclick="home()">Home</button></div>`);return;
+}
+let q=questions[quizIndex];
+show(`<h2>🧠 Quiz Practice</h2><div class="card">
+<p class="small">Question ${quizIndex+1} of ${questions.length}</p><h3>${q[0]}</h3>
+${q[1].map((a,i)=>`<button class="subject" style="width:100%" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div>`);
+}
+function answerQuiz(i){
+if(i===questions[quizIndex][2])quizScore++;
+quizIndex++;showQuestion();
+}
+function settings(){
+show(`<h2>⚙️ Settings</h2><div class="card">
+<h3>👤 Student Profile</h3><h3>Satyam Maurya</h3>
+<p>B.E. First Year | CSE</p>
+<label>Upload Profile Photo</label>
+<input type="file" accept="image/*" onchange="uploadPhoto(event)">
+<img id="profile" style="width:90px;height:90px;border-radius:50%;object-fit:cover">
+</div><div class="card"><h3>🌙 Appearance</h3>
+<button class="action" onclick="toggleTheme()">Switch Light / Dark Mode</button></div>
+<div class="card"><h3>About Website</h3><p>Satyam Study Hub 2.0 — Your personal learning companion.</p></div>`);
+let photo=localStorage.getItem("photoV2");
+if(photo)document.getElementById("profile").src=photo;
+}
+function uploadPhoto(e){
+let f=e.target.files[0];if(!f)return;
+let r=new FileReader();r.onload=()=>{localStorage.setItem("photoV2",r.result);settings()};r.readAsDataURL(f);
+}
+function toggleTheme(){
+document.body.classList.toggle("dark");
+localStorage.setItem("darkV2",document.body.classList.contains("dark"));
+}
+if(localStorage.getItem("darkV2")==="true")document.body.classList.add("dark");
+home();
+</script>
+</body>
+  </html>
