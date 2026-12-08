@@ -1,106 +1,290 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Satyam Study Hub - simple notes, formulas and quizzes for Mathematics, Physics and Computer Science.">
 <title>Satyam Study Hub</title>
 <style>
-:root{--blue:#1457d9;--blue2:#2878ff;--navy:#09265c;--light:#eef5ff;--ink:#17243b;--muted:#62718a;--white:#fff;--line:#dce7f7;--shadow:0 12px 35px rgba(15,55,120,.12)}
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f8ff;color:var(--ink);line-height:1.6}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
-header{background:linear-gradient(125deg,#08245a,#1457d9 60%,#42a5ff);color:white;padding:18px 6%;position:sticky;top:0;z-index:20;box-shadow:0 5px 20px #06245a33}
-.nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:800;letter-spacing:.2px}.logo span{color:#a9d5ff}
-nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:14px;font-weight:700;opacity:.95}nav a:hover{color:#bfe1ff}
-.hero{padding:70px 6% 65px;background:radial-gradient(circle at 85% 20%,#6bb8ff66,transparent 28%),linear-gradient(125deg,#0b2c69,#1768e8);color:white;text-align:center}
-.hero-inner{max-width:850px;margin:auto}.tag{display:inline-block;padding:6px 13px;border:1px solid #ffffff66;border-radius:30px;background:#ffffff16;font-size:12px;letter-spacing:1px;text-transform:uppercase}
-.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.12;margin:18px 0 12px}.hero p{font-size:17px;color:#e2efff;max-width:650px;margin:0 auto 25px}
-.btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;background:white;color:#1254c7;font-weight:800;cursor:pointer;box-shadow:0 7px 18px #001b4b2a}.btn.blue{background:var(--blue);color:white}.btn:hover{transform:translateY(-2px)}
-.container{max-width:1150px;margin:auto;padding:50px 6%}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:30px;margin:0 0 7px;color:var(--navy)}.section-head p{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);transition:.2s}.card:hover{transform:translateY(-5px)}
-.subject-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:#e6f0ff;font-size:27px;margin-bottom:13px}
-.card h3{margin:5px 0;color:var(--navy)}.card p{color:var(--muted);font-size:14px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.chip{background:#edf4ff;color:#1856b8;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:700}
-.tools{background:#eaf2ff}.searchbar{display:flex;gap:10px;max-width:700px;margin:0 auto 25px}.searchbar input{flex:1;min-width:0;border:1px solid #cbdcf5;border-radius:12px;padding:13px 15px;background:white;outline:none}.searchbar input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2878ff20}
-.notes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.note{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.note h3{margin:0 0 7px;color:var(--navy)}.note p{margin:6px 0;color:#4e5f79;font-size:14px}.formula{padding:10px 12px;background:#f0f6ff;border-left:3px solid var(--blue);border-radius:7px;font-family:Georgia,serif;font-weight:bold;color:#123f91;overflow-wrap:anywhere}
-.quizbox{max-width:760px;margin:auto;background:white;padding:25px;border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line)}.quiz-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.quiz-controls select{padding:10px;border:1px solid var(--line);border-radius:10px;background:white}.progress{height:8px;background:#e7eef9;border-radius:20px;overflow:hidden;margin:12px 0 20px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#1457d9,#53a7ff);width:0;transition:.3s}
-.option{display:block;width:100%;text-align:left;padding:12px 14px;margin:9px 0;border:1px solid var(--line);border-radius:10px;background:#fbfdff;cursor:pointer}.option:hover{border-color:var(--blue);background:#f0f6ff}.option.correct{border-color:#1a9b5b;background:#eafaf1}.option.wrong{border-color:#dc5555;background:#fff0f0}
-.feedback{font-weight:700;min-height:26px;margin:10px 0}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.feature{text-align:center;background:white;border:1px solid var(--line);border-radius:15px;padding:20px}.feature b{display:block;color:var(--navy);margin:8px 0}.feature .emoji{font-size:28px}
-.about{background:linear-gradient(120deg,#0b2b66,#155fd5);color:white;text-align:center}.about p{max-width:720px;margin:10px auto;color:#e1edff}
-footer{background:#071d46;color:#d4e4ff;text-align:center;padding:23px 15px;font-size:13px}
-.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}header{position:relative}.container{padding:40px 5%}.hero{padding:55px 5%}}
-@media(max-width:520px){.notes-grid{grid-template-columns:1fr}.searchbar{flex-direction:column}.logo{font-size:19px}nav{gap:12px}nav a{font-size:12px}.feature-grid{grid-template-columns:1fr 1fr}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f0f5ff;color:#172554}
+header{background:linear-gradient(120deg,#071b55,#0879db);color:white;padding:25px 15px;text-align:center}
+header h1{font-size:30px;margin-bottom:8px}
+header p{color:#dbeafe}
+nav{background:#082b68;padding:13px;text-align:center;position:sticky;top:0;z-index:5}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{padding:45px 18px;text-align:center;background:linear-gradient(130deg,#dbeafe,#eff6ff)}
+.hero h2{font-size:27px;color:#07377e;margin-bottom:12px}
+.hero p{margin-bottom:20px}
+button{background:#0879db;color:white;border:0;padding:11px 17px;border-radius:8px;cursor:pointer;font-weight:bold}
+button:hover{background:#064da4}
+.search{display:block;width:90%;max-width:500px;margin:20px auto;padding:14px;border:1px solid #9bb9e9;border-radius:10px;font-size:16px}
+.section{padding:30px 16px;max-width:1100px;margin:auto}
+.section h2{text-align:center;color:#07418d;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.card{background:white;border-radius:14px;padding:22px;box-shadow:0 4px 15px #12335c18;border:1px solid #dce8fb}
+.card h3{color:#0754aa;margin-bottom:12px}
+.card p{line-height:1.6;margin-bottom:14px;color:#475569}
+.card button{margin:4px 2px}
+.notes{background:white;padding:22px;border-radius:13px;margin-top:20px;line-height:1.8;display:none}
+.notes h3{color:#0754aa;margin:12px 0}
+.notes h4{margin-top:12px}
+.notes li{margin-left:22px}
+.quiz{background:white;padding:20px;border-radius:12px;margin-top:15px}
+.quiz button{margin:8px 5px}
+footer{background:#071b55;color:white;text-align:center;padding:25px;margin-top:35px;line-height:2}
+.small{color:#64748b;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">📘 Satyam <span>Study Hub</span></div><nav><a href="#home">Home</a><a href="#subjects">Subjects</a><a href="#notes">Notes</a><a href="#quiz">Quiz</a><a href="#about">About</a></nav></div></header>
-<section class="hero" id="home"><div class="hero-inner"><span class="tag">Learn • Practice • Grow</span><h1>Your Learning Journey<br>Starts Here!</h1><p>Welcome to Satyam Study Hub — a simple place for study notes, important formulas, chapter-wise learning and quick quizzes.</p><a class="btn" href="#subjects">Explore Subjects ↓</a></div></section>
 
-<section class="container" id="subjects"><div class="section-head"><h2>Explore Subjects</h2><p>Choose a subject and start learning step by step.</p></div><div class="grid">
-<article class="card"><div class="subject-icon">📐</div><h3>Mathematics</h3><p>Build your basics with formulas, solved examples and important topics.</p><div class="chips"><span class="chip">Matrices</span><span class="chip">Calculus</span><span class="chip">Integrals</span></div><a class="btn blue" href="#notes" onclick="setSubject('Mathematics')">Open Mathematics</a></article>
-<article class="card"><div class="subject-icon">⚡</div><h3>Physics</h3><p>Understand concepts, definitions, laws and useful numerical formulas.</p><div class="chips"><span class="chip">Optics</span><span class="chip">Waves</span><span class="chip">Thin Films</span></div><a class="btn blue" href="#notes" onclick="setSubject('Physics')">Open Physics</a></article>
-<article class="card"><div class="subject-icon">💻</div><h3>Computer Science</h3><p>Learn programming fundamentals, C language syntax and logic building.</p><div class="chips"><span class="chip">C Language</span><span class="chip">Loops</span><span class="chip">Arrays</span></div><a class="btn blue" href="#notes" onclick="setSubject('Computer Science')">Open Computer Science</a></article>
-</div></section>
+<header>
+<h1>📚 SATYAM STUDY HUB</h1>
+<p>Your Smart Learning Destination</p>
+<p>BE 1st Year | CSE | Study Materials</p>
+</header>
 
-<section class="tools" id="notes"><div class="container"><div class="section-head"><h2>Study Notes & Quick Revision</h2><p>Search a topic or select a subject to filter notes.</p></div>
-<div class="searchbar"><input id="searchInput" type="search" placeholder="Search topic, formula or keyword..." oninput="renderNotes()"><select id="subjectFilter" onchange="renderNotes()"><option value="All">All Subjects</option><option>Mathematics</option><option>Physics</option><option>Computer Science</option></select></div>
-<div class="notes-grid" id="notesGrid"></div><p class="small" style="text-align:center;margin-top:18px">These are starter notes. Add your class syllabus topics and detailed notes as you study.</p>
-</div></section>
+<nav>
+<a href="#home">Home</a>
+<a href="#subjects">Subjects</a>
+<a href="#notes">Notes</a>
+<a href="#quiz">Quiz</a>
+<a href="#about">About</a>
+</nav>
 
-<section class="container" id="quiz"><div class="section-head"><h2>Quick Practice Quiz</h2><p>Test your understanding with short multiple-choice questions.</p></div><div class="quizbox">
-<div class="quiz-controls"><select id="quizSubject" onchange="startQuiz()"><option value="All">All Subjects</option><option>Mathematics</option><option>Physics</option><option>Computer Science</option></select><button class="btn blue" onclick="startQuiz()">Restart Quiz</button></div>
-<div class="progress"><span id="progressBar"></span></div><div class="small" id="quizCount">Question 1</div><h3 id="question">Loading question...</h3><div id="options"></div><div class="feedback" id="feedback"></div><button class="btn blue" id="nextBtn" onclick="nextQuestion()" disabled>Next Question →</button><p class="small" id="score"></p>
-</div></section>
+<section class="hero" id="home">
+<h2>Welcome to Satyam Study Hub</h2>
+<p>Learn Smart • Practice Daily • Achieve Success</p>
+<button onclick="document.getElementById('subjects').scrollIntoView()">Explore Subjects ↓</button>
+</section>
 
-<section class="container"><div class="section-head"><h2>Study Hub Features</h2><p>Everything arranged to make revision easier.</p></div><div class="feature-grid">
-<div class="feature"><div class="emoji">📚</div><b>Subject Notes</b><span class="small">Quick revision material</span></div><div class="feature"><div class="emoji">🔎</div><b>Smart Search</b><span class="small">Find topics quickly</span></div><div class="feature"><div class="emoji">📝</div><b>Practice Quiz</b><span class="small">Check your learning</span></div><div class="feature"><div class="emoji">📱</div><b>Mobile Friendly</b><span class="small">Study on your phone</span></div>
-</div></section>
+<input class="search" id="search" placeholder="🔍 Search your subject or notes..." oninput="searchSubjects()">
 
-<section class="about container" id="about"><h2>About Satyam Study Hub</h2><p>Satyam Study Hub is a student learning website created to keep study material organized in one place. The goal is simple: understand the basics, revise regularly and keep improving.</p><p>Keep learning. Keep growing. 🚀</p></section>
-<footer>© 2026 Satyam Study Hub | Made for learners with 💙</footer>
+<section class="section" id="subjects">
+<h2>📘 Our Subjects</h2>
+<div class="grid" id="subjectGrid">
+
+<div class="card">
+<h3>📐 Mathematics</h3>
+<p>Engineering Mathematics – Complete Notes, Formulas and Questions.</p>
+<button onclick="showNotes('math')">Open Notes</button>
+</div>
+
+<div class="card">
+<h3>⚡ Engineering Physics</h3>
+<p>Physics concepts, definitions, derivations and important questions.</p>
+<button onclick="showNotes('physics')">Open Notes</button>
+</div>
+
+<div class="card">
+<h3>💻 C Programming</h3>
+<p>Programming basics, syntax, loops, arrays and programs.</p>
+<button onclick="showNotes('c')">Open Notes</button>
+</div>
+
+<div class="card">
+<h3>📝 PPS</h3>
+<p>Problem Solving and Programming concepts.</p>
+<button onclick="showNotes('pps')">Open Notes</button>
+</div>
+
+<div class="card">
+<h3>🎤 Soft Skills</h3>
+<p>Communication, personality development and English skills.</p>
+<button onclick="showNotes('soft')">Open Notes</button>
+</div>
+
+<div class="card">
+<h3>📖 English</h3>
+<p>Grammar, vocabulary, writing skills and communication.</p>
+<button onclick="showNotes('english')">Open Notes</button>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="notes">
+<h2>📚 Study Notes</h2>
+<div class="notes" id="notesBox">
+<h3 id="noteTitle"></h3>
+<div id="noteContent"></div>
+</div>
+<p class="small" style="text-align:center">Select any subject above to read its sample notes.</p>
+</section>
+
+<section class="section" id="quiz">
+<h2>🎯 Practice Quiz</h2>
+<div class="quiz">
+<h3 id="question">Which language is used for C programming?</h3>
+<div id="options">
+<button onclick="answer(0)">C</button>
+<button onclick="answer(1)">HTML</button>
+<button onclick="answer(2)">CSS</button>
+</div>
+<p id="result"></p>
+<button onclick="nextQuestion()">Next Question →</button>
+</div>
+</section>
+
+<section class="section" id="about">
+<h2>👨‍🎓 About Satyam Study Hub</h2>
+<div class="card">
+<h3>Our Mission</h3>
+<p>Satyam Study Hub is a student learning platform designed to make study materials, notes, practice questions and learning resources easily accessible.</p>
+<p><b>Created for students, by students.</b></p>
+</div>
+</section>
+
+<footer>
+<h3>📚 SATYAM STUDY HUB</h3>
+<p>Learn Today • Lead Tomorrow</p>
+<p>Made with ❤️ for Students</p>
+<p>© 2026 Satyam Study Hub</p>
+</footer>
 
 <script>
-const notes=[
-{subject:"Mathematics",title:"Matrices — Basic Idea",body:"A matrix is a rectangular arrangement of numbers in rows and columns. The order of a matrix is written as rows × columns. A matrix with 3 rows and 4 columns has 12 elements.",formula:"Order = m × n"},
-{subject:"Mathematics",title:"Determinant of a 2×2 Matrix",body:"For a matrix with entries a, b, c and d, multiply the main diagonal and subtract the product of the other diagonal.",formula:"|A| = ad − bc"},
-{subject:"Mathematics",title:"Differentiation — Power Rule",body:"To differentiate x raised to a power, bring the power in front and reduce the power by one.",formula:"d(xⁿ)/dx = n xⁿ⁻¹"},
-{subject:"Mathematics",title:"Integration — Power Rule",body:"For n not equal to −1, increase the power by one and divide by the new power. Add the constant of integration.",formula:"∫xⁿ dx = xⁿ⁺¹/(n+1) + C"},
-{subject:"Mathematics",title:"Gamma Function",body:"For a positive integer n, the gamma function is related to factorials. It is useful in advanced integration.",formula:"Γ(n) = (n−1)!"},
-{subject:"Physics",title:"Thin Film Interference",body:"When light reflects from the upper and lower surfaces of a very thin transparent layer, the reflected waves can interfere. This can produce bright and dark patterns.",formula:"Optical path difference depends on film thickness and refractive index."},
-{subject:"Physics",title:"Wave — Basic Terms",body:"Wavelength is the distance between two consecutive points in the same phase. Frequency is the number of oscillations per second.",formula:"v = fλ"},
-{subject:"Physics",title:"Ohm's Law",body:"At constant physical conditions, current through a conductor is directly proportional to the potential difference across it.",formula:"V = IR"},
-{subject:"Physics",title:"Refractive Index",body:"Refractive index describes how much light slows down in a medium compared with vacuum.",formula:"n = c/v"},
-{subject:"Computer Science",title:"C Program Structure",body:"A basic C program commonly includes header files, the main() function, statements and a return statement.",formula:"#include <stdio.h>  •  int main(void) { ... return 0; }"},
-{subject:"Computer Science",title:"printf() and scanf()",body:"printf() displays output on the screen. scanf() reads input from the user. The format specifier should match the variable type.",formula:'printf("%d", number);'},
-{subject:"Computer Science",title:"if-else Statement",body:"An if-else statement chooses between two paths depending on whether a condition is true or false.",formula:"if (condition) { ... } else { ... }"},
-{subject:"Computer Science",title:"Loops in C",body:"Loops repeat a block of code. The common loops in C are for, while and do-while.",formula:"for (initialization; condition; update) { ... }"},
-{subject:"Computer Science",title:"Arrays in C",body:"An array stores multiple values of the same data type using one name. In C, array indexing starts at 0.",formula:"int marks[5];"}
-];
-function setSubject(s){document.getElementById("subjectFilter").value=s;renderNotes()}
-function renderNotes(){const q=document.getElementById("searchInput").value.toLowerCase();const s=document.getElementById("subjectFilter").value;const list=notes.filter(n=>(s==="All"||n.subject===s)&&(n.title+" "+n.body+" "+n.formula).toLowerCase().includes(q));document.getElementById("notesGrid").innerHTML=list.length?list.map(n=>`<article class="note"><span class="chip">${n.subject}</span><h3>${n.title}</h3><p>${n.body}</p><div class="formula">${n.formula}</div></article>`).join(""):'<p>No matching notes found. Try another search.</p>'}
+const notes={
+math:{
+title:"📐 Engineering Mathematics",
+content:`
+<h3>Unit 1: Matrices</h3>
+<p>A matrix is a rectangular arrangement of numbers in rows and columns.</p>
+<h4>Types of Matrices</h4>
+<ul><li>Row Matrix</li><li>Column Matrix</li><li>Square Matrix</li><li>Diagonal Matrix</li><li>Identity Matrix</li></ul>
+<h4>Important Formula</h4>
+<p>For a 2 × 2 matrix A = [[a,b],[c,d]]:</p>
+<p>Determinant = ad - bc</p>
+<h3>Unit 2: Differential Calculus</h3>
+<p>Derivative represents the rate of change of a function.</p>
+<p>d(xⁿ)/dx = nxⁿ⁻¹</p>
+<h3>Unit 3: Multiple Integrals</h3>
+<p>Double integration is used to calculate areas and other quantities.</p>
+<p>∫∫ f(x,y) dx dy</p>
+<h3>Unit 4: Differential Calculus II</h3>
+<p>Jacobian is used in transformations of variables.</p>
+<h3>Unit 5: Applications</h3>
+<p>Maxima and minima help identify maximum and minimum values of functions.</p>`
+},
+physics:{
+title:"⚡ Engineering Physics",
+content:`
+<h3>Unit 1: Wave Optics</h3>
+<p>Wave optics explains the behaviour of light using its wave nature.</p>
+<h3>Unit 2: Interference</h3>
+<p>Interference occurs when two or more light waves overlap.</p>
+<h3>Unit 3: Thin Films</h3>
+<p>Thin film interference occurs due to reflection from the upper and lower surfaces of a thin layer.</p>
+<h3>Unit 4: Quantum Physics</h3>
+<p>Quantum physics studies matter and energy at very small scales.</p>
+<h3>Unit 5: Lasers</h3>
+<p>LASER stands for Light Amplification by Stimulated Emission of Radiation.</p>`
+},
+c:{
+title:"💻 C Programming",
+content:`
+<h3>Unit 1: Introduction to C</h3>
+<p>C is a general-purpose programming language.</p>
+<h4>Basic Program</h4>
+<pre>#include &lt;stdio.h&gt;
+int main(){
+ printf("Hello World");
+ return 0;
+}</pre>
+<h3>Unit 2: Conditional Statements</h3>
+<p>if, if-else and switch are used for decision making.</p>
+<h3>Unit 3: Loops</h3>
+<p>for, while and do-while are used for repetition.</p>
+<h3>Unit 4: Arrays</h3>
+<p>An array stores multiple values of the same data type.</p>
+<h3>Unit 5: Functions</h3>
+<p>Functions are reusable blocks of code.</p>`
+},
+pps:{
+title:"📖 Problem Solving and Programming",
+content:`
+<h3>Unit 1: Problem Solving</h3>
+<p>Problem solving means finding a logical solution to a given problem.</p>
+<h3>Unit 2: Algorithms</h3>
+<p>An algorithm is a finite sequence of steps to solve a problem.</p>
+<h3>Unit 3: Flowcharts</h3>
+<p>A flowchart represents an algorithm using graphical symbols.</p>
+<h3>Important Terms</h3>
+<ul><li>Input</li><li>Output</li><li>Algorithm</li><li>Flowchart</li><li>Pseudocode</li></ul>`
+},
+soft:{
+title:"🎤 Soft Skills",
+content:`
+<h3>Unit 1: Communication Skills</h3>
+<p>Communication is the process of exchanging information and ideas.</p>
+<h3>Types of Communication</h3>
+<ul><li>Verbal Communication</li><li>Non-verbal Communication</li><li>Written Communication</li><li>Visual Communication</li></ul>
+<h3>Unit 2: Personality Development</h3>
+<p>Personality development improves confidence and interpersonal skills.</p>
+<h3>Unit 3: Presentation Skills</h3>
+<p>Presentation skills help us communicate ideas clearly to an audience.</p>`
+},
+english:{
+title:"📖 English",
+content:`
+<h3>Grammar</h3>
+<p>Grammar is the system of rules used to construct sentences.</p>
+<h3>Parts of Speech</h3>
+<ul><li>Noun</li><li>Pronoun</li><li>Verb</li><li>Adjective</li><li>Adverb</li><li>Preposition</li><li>Conjunction</li><li>Interjection</li></ul>
+<h3>Writing Skills</h3>
+<p>Notice writing, letter writing, email writing and paragraph writing.</p>`
+}
+};
+
+function showNotes(subject){
+const data=notes[subject];
+document.getElementById("noteTitle").innerText=data.title;
+document.getElementById("noteContent").innerHTML=data.content;
+document.getElementById("notesBox").style.display="block";
+document.getElementById("notesBox").scrollIntoView({behavior:"smooth"});
+}
+
+function searchSubjects(){
+let value=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll("#subjectGrid .card").forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
+});
+}
+
 const questions=[
-{subject:"Mathematics",q:"What is the order of a matrix with 3 rows and 4 columns?",o:["3 × 4","4 × 3","7 × 1","12 × 12"],a:0,e:"Order is written as rows × columns, so it is 3 × 4."},
-{subject:"Mathematics",q:"What is the derivative of x²?",o:["x","2x","2","x³"],a:1,e:"Using d(xⁿ)/dx = n xⁿ⁻¹, the derivative is 2x."},
-{subject:"Mathematics",q:"What is Γ(5) for the gamma function?",o:["5","24","120","6"],a:1,e:"Γ(n) = (n−1)!, so Γ(5) = 4! = 24."},
-{subject:"Physics",q:"What is the SI unit of frequency?",o:["Metre","Hertz","Newton","Joule"],a:1,e:"Frequency is measured in hertz (Hz)."},
-{subject:"Physics",q:"Which equation represents Ohm's law?",o:["P = VI","V = IR","F = ma","v = fλ"],a:1,e:"Ohm's law is V = IR."},
-{subject:"Physics",q:"The speed of a wave is equal to:",o:["frequency ÷ wavelength","frequency × wavelength","wavelength ÷ time²","mass × acceleration"],a:1,e:"Wave speed v = fλ."},
-{subject:"Computer Science",q:"Which function is the usual starting point of a C program?",o:["start()","printf()","main()","run()"],a:2,e:"Execution of a standard C program begins at main()."},
-{subject:"Computer Science",q:"Which function is used to display output in C?",o:["scanf()","printf()","input()","read()"],a:1,e:"printf() displays formatted output."},
-{subject:"Computer Science",q:"Array indexing in C starts from:",o:["0","1","−1","2"],a:0,e:"The first element of a C array has index 0."}
+{q:"What does HTML stand for?",o:["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup Language"],a:0},
+{q:"Which symbol ends a C statement?",o:[";","?",":"],a:0},
+{q:"What is the derivative of x²?",o:["x","2x","2"],a:1},
+{q:"Which device produces laser light?",o:["Laser source","Speaker","Keyboard"],a:0},
+{q:"Which loop is available in C?",o:["for","repeat only","foreach only"],a:0}
 ];
-let quizList=[],qi=0,points=0,answered=false;
-function startQuiz(){const s=document.getElementById("quizSubject").value;quizList=questions.filter(q=>s==="All"||q.subject===s);qi=0;points=0;showQuestion()}
-function showQuestion(){answered=false;const q=quizList[qi];document.getElementById("question").textContent=q.q;document.getElementById("quizCount").textContent=`Question ${qi+1} of ${quizList.length}`;document.getElementById("progressBar").style.width=(qi/quizList.length*100)+"%";document.getElementById("feedback").textContent="";document.getElementById("score").textContent=`Score: ${points}`;document.getElementById("nextBtn").disabled=true;document.getElementById("nextBtn").textContent=qi===quizList.length-1?"Show Result":"Next Question →";document.getElementById("options").innerHTML=q.o.map((op,i)=>`<button class="option" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${op}</button>`).join("")}
-function chooseAnswer(i){if(answered)return;answered=true;const q=quizList[qi];const buttons=document.querySelectorAll(".option");buttons[q.a].classList.add("correct");if(i===q.a){points++;document.getElementById("feedback").textContent="Correct! "+q.e}else{buttons[i].classList.add("wrong");document.getElementById("feedback").textContent="Not quite. "+q.e}document.getElementById("score").textContent=`Score: ${points}`;document.getElementById("nextBtn").disabled=false}
-function nextQuestion(){if(!answered)return;if(qi<quizList.length-1){qi++;showQuestion()}else{document.getElementById("question").textContent=`Quiz completed! You scored ${points} out of ${quizList.length}.`;document.getElementById("options").innerHTML="";document.getElementById("feedback").textContent=points===quizList.length?"Excellent work!": "Keep practising — you can try again.";document.getElementById("progressBar").style.width="100%";document.getElementById("nextBtn").textContent="Restart Quiz";document.getElementById("nextBtn").disabled=false;document.getElementById("nextBtn").onclick=()=>{document.getElementById("nextBtn").onclick=nextQuestion;startQuiz()}}}
-renderNotes();startQuiz();
+let current=0,score=0,answered=false;
+function loadQuestion(){
+let q=questions[current];
+document.getElementById("question").innerText=q.q;
+document.getElementById("options").innerHTML=q.o.map((o,i)=>`<button onclick="answer(${i})">${o}</button>`).join("");
+document.getElementById("result").innerText="";
+answered=false;
+}
+function answer(i){
+if(answered)return;
+answered=true;
+if(i===questions[current].a){
+score++;
+document.getElementById("result").innerText="✅ Correct Answer!";
+}else{
+document.getElementById("result").innerText="❌ Correct answer: "+questions[current].o[questions[current].a];
+}
+}
+function nextQuestion(){
+current++;
+if(current>=questions.length){
+document.getElementById("question").innerText="Quiz Completed!";
+document.getElementById("options").innerHTML="";
+document.getElementById("result").innerText="Your Score: "+score+" / "+questions.length;
+current=-1;score=0;
+}else loadQuestion();
+}
+loadQuestion();
 </script>
 </body>
 </html>
-
-    
