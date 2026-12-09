@@ -1,274 +1,608 @@
+
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#082b63"><title>Satyam Study Hub | MSDU</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satyam Study Hub 2026</title>
+
 <style>
-:root{--navy:#082b63;--blue:#1263cf;--pale:#eaf2ff;--bg:#f4f7fc;--ink:#17243b;--muted:#64748b;--line:#dce5f1;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
-header{background:linear-gradient(120deg,#061d49,#1263cf);color:white;padding:20px 15px}
-.wrap{max-width:850px;margin:auto}.brand{font-size:23px;font-weight:800}.sub{font-size:13px;opacity:.9;margin-top:3px}
-main{padding:17px 13px 40px}.welcome{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
-.welcome h2{font-size:18px;margin:0 0 4px}.welcome p{margin:0;color:var(--muted);font-size:13px}
-.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.subject-btn{background:#fff;color:var(--navy);border:1px solid #d6e2f3;border-radius:12px;padding:13px 11px;text-align:left;min-height:82px;box-shadow:0 2px 7px #082b6310}
-.subject-btn:active,.subject-btn.active{background:var(--pale);border:2px solid var(--blue);padding:12px 10px}
-.subject-btn strong{display:block;font-size:14px;line-height:1.3}.subject-btn small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-#notesPanel{display:none;margin-top:16px}.panel-head{background:var(--navy);color:#fff;border-radius:12px 12px 0 0;padding:13px}
-.panel-head h2{font-size:18px;margin:0}.panel-head p{font-size:12px;margin:3px 0 0;opacity:.9}
-.unit-list{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:9px}
-details.unit{border:1px solid var(--line);border-radius:9px;margin:7px 0;overflow:hidden;background:#fff}
-details.unit summary{padding:12px 11px;cursor:pointer;font-weight:700;color:var(--navy);background:#f8fbff;font-size:14px;list-style:none}
-details.unit summary::-webkit-details-marker{display:none}details.unit summary:after{content:'＋';float:right;color:var(--blue);font-size:17px}details.unit[open] summary:after{content:'−'}
-.notes{padding:12px;border-top:1px solid var(--line);font-size:13px}.notes h4{margin:9px 0 5px;color:#0b4a9b;font-size:14px}.notes h4:first-child{margin-top:0}.notes ul{padding-left:19px;margin:5px 0 12px}.notes li{margin:6px 0}.en{color:#334155}.hi{color:#17243b}.tag{font-size:11px;background:#edf2f7;border-radius:6px;padding:7px;color:#475569}
-.searchbar{display:flex;gap:7px;margin-top:12px}.searchbar input{width:100%;min-width:0;border:0;border-radius:8px;padding:10px;font-size:14px}.searchbar button{border:0;border-radius:8px;padding:9px 12px;background:#fff;color:var(--navy);font-weight:700}
-.empty{display:none;text-align:center;padding:18px;color:var(--muted);background:#fff;border-radius:10px;margin-top:10px}footer{text-align:center;padding:20px 10px;color:var(--muted);font-size:11px}
-@media(max-width:360px){.subject-grid{grid-template-columns:1fr}.brand{font-size:21px}}
-</style></head><body>
-<header><div class="wrap"><div class="brand">📘 Satyam Study Hub</div><div class="sub">MSDU Azamgarh · B.E. First Year · CSE</div>
-<div class="searchbar"><input id="search" type="search" placeholder="Subject ya chapter search karein..."><button onclick="clearSearch()">Clear</button></div></div></header>
-<main class="wrap"><section class="welcome"><h2>Apna subject select karein</h2><p>Har subject ka alag button hai. Button dabane par us subject ke units aur notes khulenge.</p></section>
-<div id="subjectButtons" class="subject-grid"></div><div id="empty" class="empty">Koi result nahi mila. Dusra naam search karein.</div>
-<section id="notesPanel"><div class="panel-head"><h2 id="selectedTitle"></h2><p id="selectedDesc"></p></div><div id="unitList" class="unit-list"></div></section>
-</main><footer>Satyam Study Hub · Simple Hindi + English Notes</footer>
+:root{
+  --bg:#f3f6ff;
+  --card:#ffffff;
+  --text:#172554;
+  --muted:#64748b;
+  --blue:#2563eb;
+  --purple:#7545df;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+body.dark{
+  --bg:#101729;
+  --card:#1c2940;
+  --text:#f1f5f9;
+  --muted:#b4c0d3;
+}
+header{
+  background:linear-gradient(120deg,#102c66,#285ce8,#8245d8);
+  color:white;
+  padding:35px 18px;
+  text-align:center;
+  border-radius:0 0 30px 30px;
+  animation:slideDown .8s;
+}
+header h1{font-size:29px;margin-bottom:10px}
+header p{font-size:14px;color:#e0eaff}
+.tag{
+  display:inline-block;
+  margin-top:15px;
+  padding:8px 15px;
+  background:#ffffff24;
+  border:1px solid #ffffff55;
+  border-radius:30px;
+  font-size:12px;
+}
+.top{
+  max-width:1000px;
+  margin:18px auto;
+  padding:0 15px;
+  display:flex;
+  gap:10px;
+}
+button,input{font:inherit}
+.top button{
+  border:0;
+  padding:12px 15px;
+  background:var(--card);
+  color:var(--text);
+  border-radius:12px;
+  cursor:pointer;
+}
+.search{
+  flex:1;
+  min-width:0;
+  padding:13px;
+  border:1px solid #dbe3f0;
+  border-radius:12px;
+  background:var(--card);
+  color:var(--text);
+  outline:none;
+}
+.container{max-width:1000px;margin:auto;padding:10px 15px 35px}
+.heading{margin:22px 0 15px;font-size:21px}
+.subjects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.subject{
+  background:var(--card);
+  padding:21px;
+  border-radius:19px;
+  border:1px solid #dce5f5;
+  cursor:pointer;
+  transition:.3s;
+  animation:fadeUp .7s;
+}
+.subject:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 28px #315bb51c;
+}
+.subject .emoji{font-size:34px}
+.subject h3{margin:12px 0 7px}
+.subject p{font-size:13px;color:var(--muted)}
+.open{
+  display:inline-block;
+  margin-top:15px;
+  padding:9px 15px;
+  border-radius:9px;
+  color:white;
+  background:linear-gradient(100deg,#2563eb,#7545df);
+  font-size:13px;
+}
+#notes{display:none}
+.back{
+  border:0;
+  border-radius:10px;
+  padding:11px 16px;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+  margin-bottom:20px;
+}
+.subject-banner{
+  background:linear-gradient(110deg,#1745a5,#8245d8);
+  color:white;
+  padding:24px;
+  border-radius:18px;
+  margin-bottom:20px;
+}
+.subject-banner h2{margin-bottom:8px}
+.unit{
+  background:var(--card);
+  border:1px solid #dce5f5;
+  border-radius:15px;
+  margin:13px 0;
+  overflow:hidden;
+}
+.unit-title{
+  width:100%;
+  border:0;
+  text-align:left;
+  padding:18px;
+  background:var(--card);
+  color:var(--text);
+  font-weight:bold;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.unit-content{
+  display:none;
+  padding:0 15px 15px;
+}
+.unit.active .unit-content{display:block;animation:fadeUp .3s}
+.chapter{
+  border:1px solid #e0e7f2;
+  border-radius:11px;
+  margin-top:10px;
+  overflow:hidden;
+}
+.chapter-title{
+  width:100%;
+  padding:14px;
+  border:0;
+  background:#eef3ff;
+  color:#193a78;
+  text-align:left;
+  font-weight:bold;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+}
+body.dark .chapter-title{
+  background:#293c5a;color:white;
+}
+.chapter-content{
+  display:none;
+  padding:17px;
+  line-height:1.8;
+  color:var(--text);
+  font-size:14px;
+}
+.chapter.active .chapter-content{display:block}
+.chapter-content h4{margin:12px 0 5px;color:var(--blue)}
+.chapter-content p{margin:7px 0}
+.chapter-content ul{padding-left:20px}
+.formula{
+  background:#eaf1ff;
+  color:#1642a0;
+  padding:12px;
+  border-radius:9px;
+  margin:10px 0;
+  font-weight:bold;
+}
+body.dark .formula{background:#293c5a;color:#dbeafe}
+footer{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:13px;
+}
+.hidden{display:none!important}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes slideDown{
+  from{opacity:0;transform:translateY(-25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎓 SATYAM STUDY HUB</h1>
+  <p>MSDU AZAMGARH | B.E. CSE | FIRST YEAR</p>
+  <div class="tag">✦ YOUR DIGITAL LEARNING PLATFORM ✦</div>
+</header>
+
+<div class="top">
+  <input class="search" id="search" placeholder="🔍 Search subject or chapter..." oninput="searchNotes()">
+  <button onclick="toggleDark()">🌙</button>
+</div>
+
+<main class="container">
+
+<section id="home">
+  <h2 class="heading">📚 My Subjects</h2>
+  <div class="subjects" id="subjectList">
+
+    <div class="subject" onclick="showSubject('math')">
+      <div class="emoji">📐</div>
+      <h3>Mathematics</h3>
+      <p>Engineering Mathematics</p>
+      <span class="open">Open Notes →</span>
+    </div>
+
+    <div class="subject" onclick="showSubject('physics')">
+      <div class="emoji">⚛️</div>
+      <h3>Engineering Physics</h3>
+      <p>Physics concepts and formulas</p>
+      <span class="open">Open Notes →</span>
+    </div>
+
+    <div class="subject" onclick="showSubject('pps')">
+      <div class="emoji">💻</div>
+      <h3>Programming (PPS)</h3>
+      <p>C Programming and problem solving</p>
+      <span class="open">Open Notes →</span>
+    </div>
+
+    <div class="subject" onclick="showSubject('soft')">
+      <div class="emoji">🗣️</div>
+      <h3>Soft Skills</h3>
+      <p>Communication and personality development</p>
+      <span class="open">Open Notes →</span>
+    </div>
+
+  </div>
+</section>
+
+<section id="notes">
+  <button class="back" onclick="goHome()">← All Subjects</button>
+  <div class="subject-banner">
+    <h2 id="subjectName"></h2>
+    <p>Choose a unit and chapter to read your notes.</p>
+  </div>
+  <div id="unitList"></div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Satyam Study Hub</p>
+  <p>Learn • Practice • Succeed 🚀</p>
+</footer>
+
 <script>
-const subjects = [
-{code:"BAS103",name:"Engineering Mathematics-I",desc:"Matrices, differential calculus, multiple integration and vector calculus",units:[
-["Unit 1 · Matrices","Elementary transformations; inverse and rank of a matrix; solution of linear equations; characteristic equation; Cayley-Hamilton theorem; linear dependence and independence; eigenvalues and eigenvectors; complex, Hermitian, skew-Hermitian and unitary matrices; engineering applications.",
-["A matrix is a rectangular arrangement of numbers in rows and columns. The order is rows × columns. | मैट्रिक्स संख्याओं की पंक्तियों और स्तंभों में व्यवस्था है। इसका order = पंक्तियाँ × स्तंभ।",
-"Elementary row/column operations are used to simplify a matrix without changing the required rank. | Elementary operations से matrix को सरल रूप में लाते हैं।",
-"An inverse exists only for a square matrix with non-zero determinant. | किसी square matrix का inverse तभी होता है जब determinant शून्य न हो।",
-"Rank is the maximum number of linearly independent rows or columns. | Rank स्वतंत्र पंक्तियों या स्तंभों की अधिकतम संख्या है।",
-"Cayley-Hamilton theorem: every square matrix satisfies its own characteristic equation. | हर square matrix अपनी characteristic equation को satisfy करती है।",
-"Eigenvalues are obtained from |A − λI| = 0; eigenvectors satisfy (A − λI)X = 0. | Eigenvalue के लिए determinant शून्य रखते हैं और फिर eigenvector निकालते हैं."]],
-["Unit 2 · Differential Calculus-I","Successive differentiation (nth order derivatives); Leibnitz theorem; curve tracing; partial derivatives; Euler's theorem for homogeneous functions; total derivative; change of variables.",
-["Successive differentiation means differentiating repeatedly. The second derivative is d²y/dx² and the nth derivative is dⁿy/dxⁿ. | बार-बार differentiation करने को successive differentiation कहते हैं।",
-"Leibnitz theorem gives the nth derivative of a product: Dⁿ(uv)=Σ C(n,r)u⁽ⁿ⁻ʳ⁾v⁽ʳ⁾. | दो functions के product के nth derivative का नियम Leibnitz theorem है।",
-"Partial derivative means differentiating with respect to one variable while keeping other variables constant. | एक variable के अनुसार derivative लेते समय बाकी variables स्थिर रहते हैं।",
-"For a homogeneous function of degree n, Euler's theorem states x(∂u/∂x)+y(∂u/∂y)=nu. | Degree n के homogeneous function पर Euler theorem लागू होता है।",
-"Total derivative includes the combined effect of all changing independent variables. | Total derivative में सभी बदलते variables का प्रभाव शामिल होता है।"]],
-["Unit 3 · Differential Calculus-II","Taylor's and Maclaurin's expansions for one and two variables; maxima and minima of functions of several variables; Lagrange's method of multipliers; Jacobians; approximation of errors.",
-["Taylor expansion expresses a function near a point using derivatives. | किसी बिंदु के आसपास function को derivatives की मदद से series में लिखना Taylor expansion है।",
-"Maclaurin series is the Taylor series about x = 0. | x = 0 के आसपास वाली Taylor series को Maclaurin series कहते हैं।",
-"Maxima and minima are local greatest and least values. For two variables, first find fx=0 and fy=0, then use second-derivative test. | पहले stationary points निकालते हैं, फिर second derivative test करते हैं।",
-"Lagrange multipliers solve constrained extrema using ∇f = λ∇g. | Constraint के साथ maximum/minimum निकालने की विधि है।",
-"Jacobian measures how a set of variables changes under transformation. For x,y with u,v: J=∂(u,v)/∂(x,y). | Variables के transformation का determinant Jacobian कहलाता है।",
-"Approximation of errors uses differentials; for small changes, Δf is approximately df. | छोटे बदलावों में differential से error का अनुमान लगाते हैं।"]],
-["Unit 4 · Multiple Integration","Double and triple integrals; change of order of integration; change of variables; Beta and Gamma functions and properties; Dirichlet's integral and applications to area and volume; Liouville's extensions of Dirichlet's integral.",
-["A double integral integrates a function over a two-dimensional region. | दो variables वाले क्षेत्र पर integration को double integral कहते हैं।",
-"Changing the order means rewriting the integration limits in the reverse order after sketching the region. | Region का diagram बनाकर limits को उलटकर लिखते हैं।",
-"Triple integrals are used for three-dimensional regions and volume-related quantities. | तीन variables के क्षेत्र के लिए triple integral उपयोग होता है।",
-"Gamma function: Γ(n)= (n−1)! for positive integers n. Also Γ(x+1)=xΓ(x). | Positive integer n के लिए Gamma function (n−1)! के बराबर है।",
-"Beta function: B(m,n)=Γ(m)Γ(n)/Γ(m+n). | Beta और Gamma functions का यह महत्वपूर्ण संबंध है।",
-"Change of variables requires the Jacobian determinant. | Variables बदलते समय Jacobian का गुणन करना होता है।"]],
-["Unit 5 · Vector Calculus","Gradient, curl and divergence with physical interpretation; directional derivatives; line, surface and volume integrals; Gauss divergence theorem, Green's theorem and Stokes' theorem (without proof) and applications.",
-["A scalar field assigns a number to each point; a vector field assigns a vector. | Scalar field में हर बिंदु पर संख्या और vector field में vector मिलता है।",
-"Gradient of φ is ∇φ and points in the direction of maximum increase. | Gradient सबसे तेज़ बढ़ने की दिशा बताता है।",
-"Divergence ∇·F measures the net outward flow per unit volume. | Divergence किसी बिंदु के आसपास source या sink का संकेत देता है।",
-"Curl ∇×F measures local rotation. | Curl field के स्थानीय घूमने की प्रवृत्ति बताता है।",
-"Directional derivative is the rate of change in a specified unit direction. | चुनी हुई दिशा में function के बदलने की दर directional derivative है।",
-"Gauss, Green and Stokes theorems connect integrals over a region with integrals over its boundary. | ये theorems क्षेत्र और उसकी boundary के integrals को जोड़ते हैं।"]]]},
-{code:"BAS101 / BAS201",name:"Engineering Physics",desc:"Quantum mechanics, electromagnetic field theory, wave optics, fiber optics, lasers and nanomaterials",units:[
-["Unit 1 · Quantum Mechanics","Inadequacy of classical mechanics; Planck's theory of black-body radiation (qualitative); Compton effect; de-Broglie concept of matter waves; Davisson-Germer experiment; phase and group velocity; time-dependent and time-independent Schrödinger wave equations; physical interpretation of wave function; particle in a one-dimensional box.",
-["Classical physics could not explain phenomena such as black-body radiation and atomic-scale behaviour. | Classical physics कुछ सूक्ष्म घटनाओं को नहीं समझा पाई।",
-"Planck proposed that energy is emitted or absorbed in discrete packets called quanta: E=hν. | ऊर्जा छोटे packets यानी quanta में उत्सर्जित या अवशोषित होती है।",
-"Compton effect is the change in wavelength of X-rays after scattering by electrons. | Electron से टकराने पर X-ray की wavelength बदलती है।",
-"de Broglie wavelength: λ=h/p. Matter particles also show wave nature. | पदार्थ के कण भी तरंग जैसा व्यवहार करते हैं।",
-"Phase velocity is the speed of a constant phase; group velocity is the speed of the wave packet. | Phase velocity phase की और group velocity wave packet की गति है।",
-"Schrödinger equation describes the quantum state. | यह equation quantum particle की अवस्था बताती है।",
-"|ψ|² represents probability density; a normalized wave function has total probability 1. | Wave function का modulus square probability density देता है।",
-"A particle in a 1-D box has quantized energy levels; it cannot have arbitrary energy. | 1-D box में particle की energy निश्चित discrete स्तरों में होती है।"]],
-["Unit 2 · Electromagnetic Field Theory","Stokes' and divergence theorems; basic laws of electricity and magnetism; continuity equation for current density; displacement current; Maxwell equations in integral and differential form, in vacuum and conducting medium; Poynting vector and theorem; plane electromagnetic waves in vacuum and their transverse nature; relation between electric and magnetic fields; waves in conducting medium; skin depth.",
-["Electric and magnetic fields are described by field laws such as Gauss's law and Faraday's law. | Electricity और magnetism के नियम fields का वर्णन करते हैं।",
-"Continuity equation expresses conservation of charge: ∇·J = −∂ρ/∂t. | यह charge conservation का गणितीय रूप है।",
-"Displacement current was introduced by Maxwell to complete Ampere's law for time-varying fields. | बदलते electric field के प्रभाव को displacement current दर्शाता है।",
-"Maxwell's equations unify electricity and magnetism. | Maxwell equations electric और magnetic fields को एक साथ समझाती हैं।",
-"Poynting vector S=E×H represents electromagnetic power flow per unit area. | Poynting vector ऊर्जा प्रवाह की दिशा और मात्रा बताता है।",
-"Electromagnetic waves in vacuum are transverse: E, B and direction of propagation are mutually perpendicular. | Vacuum में EM waves transverse होती हैं।",
-"Skin depth is the distance over which field amplitude falls significantly inside a conductor. | Conductor के अंदर field कितनी गहराई तक प्रभावी रहती है, इसे skin depth बताते हैं।"]],
-["Unit 3 · Wave Optics","Coherent sources; interference in uniform and wedge-shaped thin films; necessity of extended sources; Newton's rings and applications; diffraction; Fraunhofer diffraction at single and double slit; absent spectra; diffraction grating; spectra with grating; dispersive power; resolving power; Rayleigh's criterion; resolving power of grating.",
-["Coherent sources have the same frequency and a constant phase difference. | Coherent sources की frequency समान और phase difference स्थिर होता है।",
-"Interference occurs when waves superpose, producing bright and dark fringes. | तरंगों के superposition से bright और dark fringes बनती हैं।",
-"Thin-film interference depends on film thickness, wavelength and phase changes on reflection. | पतली film में interference thickness और wavelength पर निर्भर करता है।",
-"Newton's rings are circular interference fringes formed by a thin air film. | Newton's rings गोलाकार bright-dark rings होती हैं।",
-"Diffraction is the bending/spreading of waves around an aperture or obstacle. | बाधा या slit के पास तरंगों का फैलना diffraction है।",
-"A diffraction grating has many equally spaced slits and separates wavelengths by angle. | Grating अलग-अलग wavelengths को अलग कोणों पर भेजती है।",
-"Rayleigh criterion gives a condition for just-resolved images. | दो images को अलग पहचानने की सीमा Rayleigh criterion बताता है।"]],
-["Unit 4 · Fiber Optics & Laser","Optical fiber principle and construction; acceptance angle; numerical aperture; step-index and graded-index fibers; communication principle; attenuation and dispersion; applications; laser absorption, spontaneous and stimulated emission; population inversion; Einstein coefficients; laser action; Ruby and He-Ne lasers; applications.",
-["Optical fiber guides light by total internal reflection. | Optical fiber में प्रकाश total internal reflection से आगे बढ़ता है।",
-"Numerical aperture measures the light-gathering ability of a fiber. | Numerical aperture fiber की light स्वीकार करने की क्षमता बताता है।",
-"Step-index fiber has an abrupt refractive-index change; graded-index fiber changes gradually. | दोनों fibers में refractive index का बदलना अलग होता है।",
-"Attenuation is loss of optical power; dispersion causes pulse spreading. | Attenuation signal को कमजोर और dispersion pulse को फैलाता है।",
-"Laser light is produced by stimulated emission and requires population inversion. | Laser के लिए stimulated emission और population inversion आवश्यक हैं।",
-"Ruby laser is a solid-state laser; He-Ne is a gas laser. | Ruby solid-state और He-Ne gas laser का उदाहरण है।"]],
-["Unit 5 · Superconductors and Nano-Materials","Temperature dependence of resistivity; Meissner effect; critical field; persistent current; Type I and Type II superconductors; high-temperature superconductors; properties and applications; introduction and properties of nanomaterials; quantum dots, quantum wires and quantum well; fabrication: top-down (CVD as shown in syllabus) and bottom-up (Sol-Gel); properties and applications.",
-["A superconductor shows zero electrical resistance below its critical temperature. | Critical temperature से नीचे resistance शून्य हो जाता है।",
-"Meissner effect is expulsion of magnetic flux from a superconductor. | Superconductor अपने अंदर से magnetic field को बाहर करता है।",
-"Type I superconductors show a single critical field; Type II have two critical-field limits. | दोनों प्रकार magnetic field के प्रति अलग व्यवहार दिखाते हैं।",
-"Nanomaterials have structures with dimensions typically in the nanometre scale and may show size-dependent properties. | नैनो आकार के कारण इनके गुण बदल सकते हैं।",
-"Quantum dots confine carriers in three dimensions, quantum wires in two, and quantum wells in one. | Quantum confinement की दिशा के आधार पर इनके नाम हैं।",
-"Top-down methods reduce larger material; bottom-up methods build material from atoms or molecules. | Top-down में बड़ा पदार्थ छोटा और bottom-up में छोटे घटक जोड़कर पदार्थ बनता है।"]]]},
-{code:"PPS / C Programming",name:"Programming for Problem Solving (C)",desc:"Computer fundamentals, algorithms, C programming, arrays, functions, pointers and file handling",units:[
-["Unit 1 · Computer & C Fundamentals","Components of computer system: memory, processor, I/O devices, storage, operating system; assembler, compiler, interpreter, loader and linker; algorithms, flowcharts, pseudocode; source code; C program structure; first program; syntax and logical errors; compilation; object and executable code; standard I/O; data types; variables; memory locations; storage classes.",
-["A computer system contains CPU, memory, input/output devices and storage. | Computer में CPU processing करता है, memory data रखती है और I/O devices input-output देते हैं।",
-"An algorithm is a finite step-by-step method to solve a problem. | Problem solve करने के क्रमबद्ध steps algorithm हैं।",
-"Flowchart represents an algorithm using standard symbols; pseudocode describes logic in simple structured language. | Flowchart चित्रों से और pseudocode सरल भाषा से logic दिखाता है।",
-"Compiler translates source code into object code; linker combines required program parts; loader places a program in memory. | Compiler, linker और loader के काम अलग-अलग हैं।",
-"A basic C program commonly contains header files, main(), statements and return. | C program में header, main function और statements होते हैं।",
-"Syntax errors break language rules; logical errors produce an incorrect result. | Syntax error नियम की गलती और logical error logic की गलती है।",
-"Common types: int, char, float, double. A variable is a named memory location. | Data type बताता है variable में किस तरह का data रखा जाएगा।",
-"printf() displays output and scanf() reads formatted input. | printf output और scanf input के लिए उपयोग होता है।"]],
-["Unit 2 · Expressions & Conditional Branching","Arithmetic expressions and precedence; numeric and relational operators; mixed operands; type conversion; logical and bit operations; assignment operator; precedence and associativity; if and switch; nested if and else; nested switch.",
-["An operator performs an operation on operands. Arithmetic operators include +, −, *, / and %. | Operators data पर calculation या comparison करते हैं।",
-"Relational operators compare values: <, >, <=, >=, ==, !=. The result is true or false. | ये दो values की तुलना करते हैं।",
-"Logical operators are && (AND), || (OR) and ! (NOT). | Logical operators conditions को जोड़ते या उलटते हैं।",
-"Precedence decides which operator is evaluated first; parentheses can make the order clear. | Operator precedence calculation का क्रम तय करता है।",
-"Type conversion changes a value from one data type to another. | एक data type को दूसरे में बदलना type conversion है।",
-"if-else selects a path based on a condition; switch selects among case labels. | Condition के आधार पर अलग-अलग statements चलाए जाते हैं।",
-"Nested if means an if statement inside another if/else. | एक if के अंदर दूसरा if nested if कहलाता है।"]],
-["Unit 3 · Loops, Arrays & Structures","while, do-while and for loops; multiple loop variables; break, goto and continue; arrays; multi-dimensional arrays; character arrays and strings; structures, unions, enumerated data types; arrays of structures; passing arrays to functions.",
-["A loop repeats statements while a condition or count requires it. | Loop किसी काम को बार-बार चलाता है।",
-"while checks condition before the body; do-while checks after the body; for combines initialization, condition and update. | तीनों loops में condition जाँचने का तरीका अलग है।",
-"break exits a loop; continue skips to the next iteration; goto jumps to a labelled statement. | ये control flow बदलने वाले statements हैं।",
-"An array stores same-type elements in contiguous indexed positions. | Array में एक ही type के कई values रखे जाते हैं।",
-"A two-dimensional array is commonly used to represent rows and columns. | 2D array table या matrix की तरह होता है।",
-"A C string is a character array ending with the null character '\\0'. | String के अंत में null character होता है।",
-"A structure groups different data types; a union shares memory among its members; enum defines named integer constants. | Structure, union और enum अलग-अलग उपयोग के लिए हैं।"]],
-["Unit 4 · Functions & Algorithms","Introduction and types of functions; functions with arrays; passing parameters; call by value and reference; recursion; searching and sorting: linear search, binary search, bubble sort, insertion sort and selection sort.",
-["A function is a reusable block of code that performs a task. | Function code को छोटे reusable भागों में बाँटता है।",
-"Function declaration tells the compiler the function name, return type and parameters; definition contains its body. | Declaration परिचय और definition वास्तविक code है।",
-"Call by value passes a copy; changes to the parameter do not change the original variable. | Call by value में copy भेजी जाती है।",
-"In C, reference-like behaviour is achieved by passing addresses using pointers. | Address भेजकर original variable बदला जा सकता है।",
-"Recursion occurs when a function calls itself; it needs a stopping condition. | Function का खुद को call करना recursion है।",
-"Linear search checks elements one by one; binary search repeatedly halves a sorted search range. | Binary search के लिए data sorted होना चाहिए।",
-"Bubble, insertion and selection sort are basic comparison-based sorting methods. | ये elements को क्रम में लगाने की विधियाँ हैं।"]],
-["Unit 5 · Pointers & File Handling","Pointers: introduction, declaration and applications; dynamic memory allocation (malloc, calloc, realloc, free); strings and string functions; pointers in self-referential structures; linked-list notion (no implementation); file I/O; standard C preprocessors; defining and calling macros; command-line arguments.",
-["A pointer stores the memory address of another variable. | Pointer किसी variable का memory address रखता है।",
-"& gives an address and * dereferences a pointer to access the value. | & address और * उस address पर रखा value देता है।",
-"malloc() allocates memory; calloc() allocates and initializes memory to zero; realloc() resizes; free() releases memory. | ये dynamic memory management functions हैं।",
-"String library functions include strlen(), strcpy(), strcat() and strcmp(). | ये string की length, copy, join और compare करते हैं।",
-"A self-referential structure contains a pointer to its own structure type; this idea is used in linked lists. | Linked list में node अगले node का address रख सकता है।",
-"File handling uses FILE pointers and functions such as fopen(), fprintf(), fscanf() and fclose(). | File को खोलने, पढ़ने-लिखने और बंद करने के functions हैं।",
-"Preprocessor directives begin with #; macros are created using #define. | Preprocessor compilation से पहले निर्देश संभालता है।"]]]},
-{code:"BEC101 / BEC201",name:"Fundamentals of Electronics Engineering",desc:"Semiconductor devices, transistors, op-amps, digital electronics and communication",units:[
-["Unit 1 · Semiconductor Diodes","Depletion layer; V-I characteristics; ideal and practical diodes; equivalent circuits; Zener breakdown and avalanche breakdown; Zener diode as shunt regulator; diode configurations; half/full wave rectification; clippers, clampers, voltage multipliers; LED, photodiode, varactor and tunnel diode.",
-["A semiconductor diode is a p-n junction that conducts mainly in one direction. | Diode current को मुख्यतः एक दिशा में जाने देता है।",
-"The depletion region is the area near the junction depleted of mobile charge carriers. | Junction के पास mobile carriers की कमी वाला क्षेत्र depletion layer है।",
-"Forward bias reduces the barrier and reverse bias increases it. | Forward bias में diode आसानी से conduct करता है।",
-"Zener breakdown occurs in a heavily doped junction at a specified reverse voltage; avalanche breakdown is due to carrier multiplication. | दोनों reverse breakdown के प्रकार हैं।",
-"A rectifier converts AC into pulsating DC. Half-wave uses one half-cycle; full-wave uses both. | Rectifier AC को pulsating DC में बदलता है।",
-"Clippers limit part of a waveform; clampers shift its DC level. | Clipper waveform काटता और clamper उसका level shift करता है।",
-"LED emits light; photodiode detects light; varactor acts as a voltage-controlled capacitor; tunnel diode uses tunnelling. | Special diodes के अलग-अलग उपयोग हैं।"]],
-["Unit 2 · Transistors","BJT construction, operation and amplification; common-base, common-emitter and common-collector configurations; FET construction and characteristics; JFET transfer characteristic; MOSFET depletion and enhancement types and transfer characteristics.",
-["A BJT has emitter, base and collector regions and can amplify signals. | BJT में emitter, base और collector होते हैं।",
-"In common-emitter configuration, the emitter is common to input and output; it is widely used for voltage amplification. | CE configuration में emitter common होता है।",
-"Common-base has the base common; common-collector is also called emitter follower. | CB और CC के input-output connections अलग होते हैं।",
-"FET is a voltage-controlled device in which an electric field controls channel current. | FET में electric field current नियंत्रित करती है।",
-"JFET controls current by changing the depletion width of a channel. | Gate voltage channel को नियंत्रित करता है।",
-"MOSFET has an insulated gate and can be depletion-type or enhancement-type. | MOSFET में gate insulated होता है।"]],
-["Unit 3 · Operational Amplifiers","Introduction; basic and practical op-amp circuits: inverting, non-inverting, unity follower, summing amplifier, integrator, differentiator; differential and common-mode operation; comparators.",
-["An operational amplifier is a high-gain differential voltage amplifier. | Op-amp दो input voltages के अंतर को amplify करता है।",
-"Ideal op-amp assumptions include infinite open-loop gain, infinite input resistance and zero output resistance. | Ideal model में input current शून्य माना जाता है।",
-"Inverting amplifier output is opposite in phase to input; non-inverting output is in phase. | दोनों amplifier का phase behaviour अलग है।",
-"Voltage follower has gain approximately one and provides buffering. | Follower signal को बिना लगभग gain बदले buffer करता है।",
-"An integrator output is proportional to the integral of input; a differentiator output is proportional to its derivative. | ये integration और differentiation circuits हैं।",
-"A comparator compares two voltages and indicates which is larger. | Comparator दो voltages की तुलना करता है।"]],
-["Unit 4 · Digital Electronics","Number systems and representation; binary arithmetic; basic and universal gates; Boolean algebra; simplification of Boolean functions; K-map minimization up to 6 variables.",
-["Digital systems represent information using binary digits 0 and 1. | Digital circuit में data 0 और 1 से दिखाया जाता है।",
-"Binary addition follows 0+0=0, 0+1=1, 1+0=1 and 1+1=10. | Binary addition में carry बन सकता है।",
-"AND, OR and NOT are basic logic gates. NAND and NOR are universal gates. | NAND और NOR से सभी basic gates बनाए जा सकते हैं।",
-"Boolean algebra uses variables with values 0 and 1 and laws to simplify logic. | Boolean laws से circuit सरल बनाया जाता है।",
-"A Karnaugh map groups adjacent 1s (for SOP) to obtain a simpler Boolean expression. | K-map में adjacent groups बनाकर expression सरल करते हैं।"]],
-["Unit 5 · Communication Engineering","Signal representation and analysis; electromagnetic spectrum; elements of communication system; need for modulation and typical applications; amplitude modulation and demodulation; wireless communication; cellular communication, generations and standards; satellite and radar communication.",
-["A communication system transfers information from source to destination through a channel. | Communication system सूचना को source से destination तक पहुँचाता है।",
-"Main blocks include source, transmitter, channel, receiver and destination. | इसके मुख्य भाग transmitter, channel और receiver हैं।",
-"Modulation varies a carrier parameter according to the message signal. | Message के अनुसार carrier signal में बदलाव modulation है।",
-"In amplitude modulation, carrier amplitude varies with the message signal. | AM में carrier की amplitude बदलती है।",
-"Demodulation recovers the original message from the modulated carrier. | Modulated signal से मूल सूचना निकालना demodulation है।",
-"Cellular networks divide a region into cells; generations describe evolving mobile technologies. | Cellular system क्षेत्र को cells में बाँटता है।",
-"Satellite communication uses an artificial satellite as a relay; radar uses reflected radio waves to detect objects. | Satellite relay का और radar detection का काम करता है।"]]]},
-{code:"BEE101 / BEE201",name:"Fundamentals of Electrical Engineering",desc:"DC and AC circuits, transformers, electrical machines and installations",units:[
-["Unit 1 · DC Circuits","R, L and C elements; active and passive elements; voltage and current sources; linearity; unilateral and bilateral elements; Kirchhoff's laws; mesh and nodal analysis.",
-["Resistor opposes current, inductor stores energy in a magnetic field and capacitor stores energy in an electric field. | R, L और C circuit के मूल elements हैं।",
-"Active elements can supply energy; passive elements absorb or store energy. | Active energy देते हैं और passive उसे consume/store करते हैं।",
-"An ideal voltage source maintains fixed voltage; an ideal current source maintains fixed current. | Sources voltage या current को निर्धारित रखते हैं।",
-"Linearity means proportionality and superposition apply. | Linear circuit में superposition लागू होता है।",
-"KCL: sum of currents entering a node equals sum leaving. | किसी node पर आने वाली और जाने वाली currents का योग बराबर है।",
-"KVL: algebraic sum of voltages around a closed loop is zero. | Closed loop में सभी voltage rises और drops का योग शून्य है।",
-"Mesh analysis uses loop currents; nodal analysis uses node voltages. | Mesh में loop current और nodal में node voltage निकालते हैं।"]],
-["Unit 2 · Single-Phase & Three-Phase AC","Sinusoidal waveforms; average and RMS values; form and peak factors; R-L-C series/parallel circuits; apparent, active and reactive power; power factor; resonance; bandwidth and quality factor; balanced three-phase circuits; star and delta voltage/current relations.",
-["An AC sinusoid changes magnitude and direction periodically. | AC समय के साथ magnitude और direction बदलती है।",
-"RMS value is the equivalent DC value for heating effect. For a sine wave, Vrms=Vmax/√2. | RMS heating effect के आधार पर effective value है।",
-"Power factor = real power/apparent power = cosφ for sinusoidal conditions. | Power factor बताता है कि supplied power का कितना भाग useful real power है।",
-"Active power is measured in watts, reactive power in VAR and apparent power in VA. | तीनों power की अलग-अलग इकाइयाँ हैं।",
-"Resonance occurs when inductive and capacitive reactances are equal. | Resonance पर XL और XC बराबर होते हैं।",
-"At balanced star connection, line voltage is √3 times phase voltage; in delta, line current is √3 times phase current. | Star और delta के line-phase संबंध अलग हैं।"]],
-["Unit 3 · Transformers","Magnetic circuits; ideal and practical transformer; equivalent circuit; losses; voltage regulation and efficiency.",
-["A transformer transfers AC power between circuits by mutual induction. | Transformer mutual induction से AC power transfer करता है।",
-"Ideal transformer has no losses; practical transformer has winding and core losses. | वास्तविक transformer में copper और core losses होते हैं।",
-"Turns ratio determines the voltage ratio: V1/V2 ≈ N1/N2 for an ideal transformer. | Voltage का अनुपात turns के अनुपात के बराबर होता है।",
-"Equivalent circuit represents winding resistance, leakage reactance and core effects. | Equivalent circuit transformer के वास्तविक प्रभाव दिखाता है।",
-"Efficiency = output power/input power × 100%. Voltage regulation measures secondary voltage change from no-load to load. | Efficiency और regulation performance बताते हैं।"]],
-["Unit 4 · Electrical Machines","DC machines: principle, construction, types, EMF equation of generator and torque equation of motor, applications; three-phase induction motor: construction, types, slip-torque characteristics, applications (numerical problems related to slip only); single-phase induction motor: principle, starting methods and applications; three-phase synchronous machines: alternator and synchronous motor principles and applications.",
-["A DC generator converts mechanical energy into electrical energy; a DC motor converts electrical into mechanical energy. | Generator और motor energy conversion के उलटे कार्य करते हैं।",
-"Generated EMF depends on flux, speed and machine construction. | EMF flux और speed पर निर्भर करता है।",
-"A three-phase induction motor works due to a rotating magnetic field and induced rotor current. | Rotating magnetic field rotor में current पैदा करता है।",
-"Slip is the difference between synchronous speed and rotor speed divided by synchronous speed: s=(Ns−N)/Ns. | Slip rotor और synchronous speed का अंतर बताता है।",
-"A single-phase induction motor is not self-starting in its basic form and needs a starting arrangement. | Single-phase motor को starting सहायता चाहिए।",
-"An alternator converts mechanical power into AC electrical power; a synchronous motor runs at synchronous speed. | Alternator AC बनाता और synchronous motor synchronous speed पर चलता है।"]],
-["Unit 5 · Electrical Installations","SFU, MCB, ELCB, MCCB, ACB; types of wires, cables and bus-bars; earthing; lightning protection; batteries.",
-["SFU combines a switch and fuse; MCB protects against overload and short circuit. | ये circuit protection devices हैं।",
-"ELCB detects earth leakage; MCCB and ACB are circuit breakers used for higher current applications. | अलग-अलग breakers अलग ratings और applications में उपयोग होते हैं।",
-"Wires and cables carry electrical power; bus-bars distribute power to multiple circuits. | Bus-bar power distribution में मदद करता है।",
-"Earthing provides a low-resistance path for fault current and improves safety. | Earthing fault current के लिए सुरक्षित रास्ता देती है।",
-"Lightning protection helps safely conduct lightning surges to earth. | Lightning protection surge को जमीन तक पहुँचाती है।",
-"A battery converts chemical energy into electrical energy. | Battery chemical energy को electrical energy में बदलती है।"]]]},
-{code:"BAS105 / BAS205",name:"Soft Skills",desc:"Applied grammar, listening, speaking, reading, writing, presentation and workplace skills",units:[
-["Unit 1 · Applied Grammar and Usage","Transformation of sentences: simple, compound and complex; subject-verb agreement; prefix and suffix; antonyms, synonyms, homonyms, homophones; new word formation; select word power.",
-["A simple sentence has one independent clause; a compound sentence joins independent clauses; a complex sentence has a main and a dependent clause. | Simple में एक मुख्य clause, compound में दो independent clauses और complex में dependent clause होता है।",
-"Subject-verb agreement means the verb agrees with the subject in number and person. | Subject singular हो तो सामान्यतः singular verb और plural हो तो plural verb आता है।",
-"Prefix is added before a word; suffix is added after it. Example: unhappy, kindness. | Prefix शुरुआत में और suffix अंत में लगता है।",
-"Synonyms have similar meanings; antonyms have opposite meanings. | Synonym समानार्थी और antonym विलोम शब्द हैं।",
-"Homophones sound alike but differ in meaning/spelling; homonyms share spelling or pronunciation but have different meanings. | इन शब्दों में sound या spelling समान हो सकती है, अर्थ अलग।",
-"Word power improves through reading, vocabulary practice and using words in context. | नए शब्दों को वाक्यों में प्रयोग करके याद करें।"]],
-["Unit 2 · Listening and Speaking Skills","Active listening; meaning and art of listening; traits of a good listener; listening modes and types; note-taking; TED Talk audio with script reading; pronunciation; speaking style, content and sequencing.",
-["Active listening means paying full attention, understanding, responding and remembering. | ध्यान से सुनना, समझना और उचित प्रतिक्रिया देना active listening है।",
-"A good listener avoids interrupting, asks relevant questions and notices the speaker's main points. | अच्छा listener बीच में नहीं रोकता और मुख्य बात समझता है।",
-"Note-taking records keywords, facts and structure rather than every spoken word. | Notes में मुख्य शब्द और जरूरी बातें लिखें।",
-"Pronunciation includes correct sounds, stress and intonation. | सही उच्चारण में sounds, stress और intonation शामिल हैं।",
-"An effective speech has a clear opening, logically sequenced points and a concise conclusion. | बोलते समय शुरुआत, क्रम और निष्कर्ष स्पष्ट रखें।"]],
-["Unit 3 · Reading and Writing Skills","Reading styles: skimming, scanning, churning and assimilation; effective writing tools and methods: inductive, deductive, exposition, linear, interrupted, spatial and chronological; official and business letter writing; agenda, notices and minutes of meeting.",
-["Skimming means reading quickly for the main idea; scanning means searching for a specific fact. | Skimming में मुख्य विचार और scanning में खास जानकारी खोजते हैं।",
-"Effective writing is clear, concise, correct and well-organized. | अच्छा लेखन स्पष्ट, संक्षिप्त, सही और व्यवस्थित होता है।",
-"Inductive writing moves from examples to a general idea; deductive writing starts with a general idea and supports it. | Inductive विशेष से सामान्य और deductive सामान्य से विशेष की ओर जाता है।",
-"Chronological order follows time; spatial order follows location or position. | Chronological में समय और spatial में स्थान का क्रम होता है।",
-"An official letter uses a formal layout, subject, clear body and polite closing. | Official letter में formal भाषा और निर्धारित format रखें।",
-"Agenda lists meeting items; minutes record decisions and key discussion points. | Agenda बैठक में होने वाले विषय और minutes बैठक का record हैं।"]],
-["Unit 4 · Presentation and Interaction Skills","Oral communication; modes of speech delivery; public speaking confidence, clarity and fluency; individual speaking; non-verbal communication: kinesics, paralinguistic features, proxemics, chronemics; presentation planning, preparation, organization and delivery.",
-["Oral communication transfers information through spoken words. | बोले गए शब्दों से सूचना देना oral communication है।",
-"Public speaking improves with preparation, practice, clear structure and audience awareness. | तैयारी और अभ्यास से public speaking बेहतर होती है।",
-"Non-verbal communication includes body movement, voice qualities, personal space and time behaviour. | बिना शब्दों के भी communication होता है।",
-"Kinesics studies body movement; proxemics studies use of space; chronemics studies use of time. | ये non-verbal communication के अलग पहलू हैं।",
-"Paralinguistic features include tone, pitch, pace and volume. | आवाज का tone और pace अर्थ को प्रभावित करते हैं।",
-"A presentation should have an introduction, organized main points and conclusion. | Presentation को तीन स्पष्ट हिस्सों में रखें।"]],
-["Unit 5 · Workplace Skills","Leadership qualities and impact; communication skills for leaders: listening and responding; mental health at workplace; managing stress; techniques: Application of 4 A's—Avoid, Alter, Access, Adapt (as shown in syllabus).",
-["Leadership means guiding and supporting a group toward a shared goal. | Team को लक्ष्य की ओर मार्गदर्शन देना leadership है।",
-"Good leaders communicate clearly, listen actively, respond respectfully and give constructive feedback. | अच्छे leader सुनते हैं और स्पष्ट प्रतिक्रिया देते हैं।",
-"Workplace well-being is supported by respectful communication, reasonable workload and healthy routines. | स्वस्थ कार्य वातावरण में सम्मान और संतुलित काम जरूरी हैं।",
-"Stress management can include planning tasks, short breaks, seeking support and realistic goals. | काम की योजना और सहायता लेना stress कम करने में मदद कर सकता है।",
-"The syllabus lists the 4 A's: Avoid, Alter, Access, Adapt. Use these as strategies for responding to stressors. | तनाव के कारण के अनुसार इन चार तरीकों पर विचार करें।"]]]}
+
+const data = {
+
+math:{
+name:"📐 Mathematics",
+units:[
+["Unit 1 - Matrices",[
+["Introduction to Matrices",`
+<h4>Definition</h4>
+<p>A matrix is a rectangular arrangement of numbers in rows and columns.</p>
+<p><b>हिंदी:</b> संख्याओं को पंक्तियों और स्तंभों में व्यवस्थित करने पर आव्यूह (Matrix) बनता है।</p>
+<h4>Order of Matrix</h4>
+<p>Order = Number of Rows × Number of Columns.</p>
+<div class="formula">A = [aᵢⱼ]ₘₓₙ</div>
+<h4>Example</h4>
+<p>A matrix having 2 rows and 3 columns has order 2 × 3.</p>
+`],
+["Types of Matrices",`
+<h4>Important Types</h4>
+<ul>
+<li>Row Matrix – Only one row.</li>
+<li>Column Matrix – Only one column.</li>
+<li>Square Matrix – Rows = Columns.</li>
+<li>Zero Matrix – All elements are zero.</li>
+<li>Identity Matrix – Diagonal elements are 1.</li>
+<li>Diagonal Matrix – Non-diagonal elements are zero.</li>
+</ul>
+`],
+["Matrix Operations",`
+<h4>Addition</h4>
+<p>Add corresponding elements of matrices of the same order.</p>
+<h4>Multiplication</h4>
+<p>Two matrices A and B can be multiplied when columns of A = rows of B.</p>
+<div class="formula">Order of AB = m × p</div>
+`]
+]],
+["Unit 2 - Differential Calculus",[
+["Successive Differentiation",`
+<h4>Meaning</h4>
+<p>Successive differentiation means differentiating a function repeatedly.</p>
+<div class="formula">First derivative = dy/dx<br>Second derivative = d²y/dx²</div>
+<h4>Example</h4>
+<p>If y = x³, then dy/dx = 3x² and d²y/dx² = 6x.</p>
+`],
+["Maxima and Minima",`
+<h4>First Derivative Test</h4>
+<p>At a stationary point, dy/dx = 0.</p>
+<ul>
+<li>Maximum: derivative changes from positive to negative.</li>
+<li>Minimum: derivative changes from negative to positive.</li>
+</ul>
+`],
+["Approximation of Errors",`
+<h4>Formula</h4>
+<div class="formula">dy ≈ f'(x) dx</div>
+<p>Differentials are used to estimate small changes and errors.</p>
+`]
+]],
+["Unit 3 - Multiple Integrals",[
+["Double Integration",`
+<h4>Definition</h4>
+<p>Integration performed successively with respect to two variables is called double integration.</p>
+<div class="formula">∬ f(x,y) dx dy</div>
+<p>It is useful for calculating areas and volumes.</p>
+`],
+["Change of Order",`
+<h4>Concept</h4>
+<p>Changing the order of integration means changing the sequence of integration and rewriting the limits accordingly.</p>
+<p>Always draw the region before changing the limits.</p>
+`]
+]],
+["Unit 4 - Differential Calculus II",[
+["Jacobian",`
+<h4>Definition</h4>
+<p>Jacobian is the determinant of first-order partial derivatives used in transformation of variables.</p>
+<div class="formula">J = ∂(u,v) / ∂(x,y)</div>
+<p>For two variables:</p>
+<div class="formula">J = (∂u/∂x)(∂v/∂y) - (∂u/∂y)(∂v/∂x)</div>
+`],
+["Homogeneous Functions",`
+<h4>Definition</h4>
+<p>A function is homogeneous of degree n if:</p>
+<div class="formula">f(tx,ty) = tⁿ f(x,y)</div>
+`]
+]],
+["Unit 5 - Special Functions",[
+["Gamma Function",`
+<h4>Definition</h4>
+<div class="formula">Γ(n) = (n-1)!</div>
+<p>For positive integers n:</p>
+<ul>
+<li>Γ(5) = 4! = 24</li>
+<li>Γ(6) = 5! = 120</li>
+<li>Γ(8) = 7! = 5040</li>
+</ul>
+`]
+]]
 ]
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-const buttonBox=document.getElementById('subjectButtons');let selected=-1;
-function drawButtons(){
- buttonBox.innerHTML='';
- subjects.forEach((s,i)=>{const b=document.createElement('button');b.className='subject-btn'+(selected===i?' active':'');b.innerHTML=`<strong>${esc(s.name)}</strong><small>${esc(s.code)} · ${s.units.length} Units</small>`;b.onclick=()=>showSubject(i);buttonBox.appendChild(b);});
+},
+
+physics:{
+name:"⚛️ Engineering Physics",
+units:[
+["Unit 1 - Quantum Mechanics",[
+["Schrodinger Equation",`
+<h4>Introduction</h4>
+<p>The Schrödinger equation describes the quantum state and behaviour of a particle.</p>
+<h4>Time-dependent equation</h4>
+<div class="formula">iℏ (∂ψ/∂t) = Ĥψ</div>
+<h4>Time-independent equation</h4>
+<div class="formula">-ℏ²/2m ∇²ψ + Vψ = Eψ</div>
+<p>Here ψ represents the wave function and E represents energy.</p>
+`],
+["Wave Function",`
+<h4>Meaning</h4>
+<p>Wave function describes the quantum state of a particle.</p>
+<p>The probability density is proportional to |ψ|².</p>
+`]
+]],
+["Unit 2 - Wave Optics",[
+["Thin Films",`
+<h4>Introduction</h4>
+<p>Thin films are very thin layers of transparent material.</p>
+<p>They can produce interference of light due to reflection from their surfaces.</p>
+<h4>Applications</h4>
+<ul>
+<li>Anti-reflection coatings</li>
+<li>Optical filters</li>
+<li>Interference experiments</li>
+</ul>
+`]
+]],
+["Unit 3 - Important Physics Concepts",[
+["Wave Motion",`
+<h4>Definition</h4>
+<p>Wave motion is the transfer of energy from one place to another without net transfer of matter.</p>
+<div class="formula">v = fλ</div>
+<p>v = velocity, f = frequency, λ = wavelength.</p>
+`]
+]]
+]
+},
+
+pps:{
+name:"💻 Programming for Problem Solving",
+units:[
+["Unit 1 - Introduction to C",[
+["Introduction to C Language",`
+<h4>Definition</h4>
+<p>C is a general-purpose procedural programming language.</p>
+<h4>Basic Structure</h4>
+<div class="formula">#include &lt;stdio.h&gt;<br>int main(){<br>&nbsp; printf("Hello World");<br>&nbsp; return 0;<br>}</div>
+`],
+["Variables and Data Types",`
+<h4>Data Types</h4>
+<ul>
+<li>int – Integer values</li>
+<li>float – Decimal values</li>
+<li>char – Single character</li>
+<li>double – Double precision decimal</li>
+</ul>
+`]
+]],
+["Unit 2 - Operators and Control Statements",[
+["Operators",`
+<h4>Types of Operators</h4>
+<ul>
+<li>Arithmetic: +, -, *, /, %</li>
+<li>Relational: &lt;, &gt;, ==, !=</li>
+<li>Logical: &amp;&amp;, ||, !</li>
+<li>Assignment: =, +=, -=</li>
+</ul>
+`],
+["Conditional Statements",`
+<h4>if-else</h4>
+<div class="formula">if(condition){<br> statement;<br>}else{<br> statement;<br>}</div>
+<p>Conditional statements execute code according to conditions.</p>
+`]
+]],
+["Unit 3 - Loops and Arrays",[
+["Loops",`
+<h4>Types of Loops</h4>
+<ul>
+<li>for loop</li>
+<li>while loop</li>
+<li>do-while loop</li>
+</ul>
+<p>Loops are used to repeat statements.</p>
+`],
+["Arrays",`
+<h4>Definition</h4>
+<p>An array stores multiple elements of the same data type.</p>
+<div class="formula">int a[5];</div>
+<p>Array indexing starts from 0 in C.</p>
+`]
+]]
+]
+},
+
+soft:{
+name:"🗣️ Soft Skills",
+units:[
+["Unit 1 - Communication Skills",[
+["Communication",`
+<h4>Definition</h4>
+<p>Communication is the process of exchanging information, ideas and feelings.</p>
+<h4>Types</h4>
+<ul>
+<li>Verbal Communication</li>
+<li>Non-verbal Communication</li>
+<li>Written Communication</li>
+<li>Visual Communication</li>
+</ul>
+`],
+["Barriers to Communication",`
+<h4>Major Barriers</h4>
+<ul>
+<li>Language barriers</li>
+<li>Physical barriers</li>
+<li>Emotional barriers</li>
+<li>Cultural barriers</li>
+</ul>
+`]
+]],
+["Unit 2 - Personality Development",[
+["Personality Development",`
+<h4>Meaning</h4>
+<p>Personality development is the process of improving behaviour, attitude, confidence and communication.</p>
+<h4>Key Skills</h4>
+<ul>
+<li>Self-confidence</li>
+<li>Positive attitude</li>
+<li>Time management</li>
+<li>Teamwork</li>
+</ul>
+`]
+]],
+["Unit 3 - Professional Skills",[
+["Interview Skills",`
+<h4>Interview Preparation</h4>
+<ul>
+<li>Prepare your introduction.</li>
+<li>Learn about the organization.</li>
+<li>Speak clearly and politely.</li>
+<li>Maintain professional behaviour.</li>
+</ul>
+`],
+["Group Discussion",`
+<h4>Meaning</h4>
+<p>Group discussion is a method of exchanging ideas among a group of people on a common topic.</p>
+<h4>Important Points</h4>
+<ul>
+<li>Listen carefully.</li>
+<li>Respect others' opinions.</li>
+<li>Speak clearly.</li>
+<li>Stay on topic.</li>
+</ul>
+`]
+]]
+]
 }
-function showSubject(i){selected=i;const s=subjects[i];document.getElementById('selectedTitle').textContent=s.name;document.getElementById('selectedDesc').textContent=s.code+' · '+s.desc;
- const list=document.getElementById('unitList');list.innerHTML='';
- s.units.forEach(u=>{const d=document.createElement('details');d.className='unit';const topics=u[1].split(';').map(x=>x.trim()).filter(Boolean);const notes=(u[2]||[]).map(n=>{const parts=n.split('|');return `<li><span class="en">${esc(parts[0].trim())}</span>${parts[1]?`<br><span class="hi">हिंदी: ${esc(parts[1].trim())}</span>`:''}</li>`}).join('');d.innerHTML=`<summary>${esc(u[0])}</summary><div class="notes"><h4>📌 Syllabus Topics</h4><ul>${topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h4>📖 Easy Notes · English + Hindi</h4><ul>${notes}</ul><div class="tag">Study tip: Pehle definition samjhein, phir formula aur example practice karein.</div></div>`;list.appendChild(d);});
- document.getElementById('notesPanel').style.display='block';drawButtons();document.getElementById('notesPanel').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+function showSubject(id){
+ const subject=data[id];
+ document.getElementById("home").style.display="none";
+ document.getElementById("notes").style.display="block";
+ document.getElementById("subjectName").textContent=subject.name;
+ const list=document.getElementById("unitList");
+ list.innerHTML="";
+
+ subject.units.forEach((unit,index)=>{
+  const box=document.createElement("div");
+  box.className="unit";
+  const title=document.createElement("button");
+  title.className="unit-title";
+  title.innerHTML=`<span>${unit[0]}</span><span>＋</span>`;
+
+  const content=document.createElement("div");
+  content.className="unit-content";
+
+  unit[1].forEach(ch=>{
+   const chapter=document.createElement("div");
+   chapter.className="chapter";
+   chapter.innerHTML=`
+    <button class="chapter-title">
+      <span>📖 ${ch[0]}</span><span>＋</span>
+    </button>
+    <div class="chapter-content">${ch[1]}</div>
+   `;
+   chapter.querySelector(".chapter-title").onclick=()=>{
+    chapter.classList.toggle("active");
+    chapter.querySelector(".chapter-title span:last-child").textContent=
+      chapter.classList.contains("active")?"−":"＋";
+   };
+   content.appendChild(chapter);
+  });
+
+  title.onclick=()=>{
+   box.classList.toggle("active");
+   title.querySelector("span:last-child").textContent=
+    box.classList.contains("active")?"−":"＋";
+  };
+
+  box.append(title,content);
+  list.appendChild(box);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function clearSearch(){document.getElementById('search').value='';filterSubjects();}
-function filterSubjects(){const q=document.getElementById('search').value.toLowerCase().trim();let shown=0;[...buttonBox.children].forEach((b,i)=>{const s=subjects[i];const hay=(s.name+' '+s.code+' '+s.desc+' '+s.units.map(u=>u.join(' ')).join(' ')).toLowerCase();b.style.display=!q||hay.includes(q)?'block':'none';if(b.style.display!=='none')shown++;});document.getElementById('empty').style.display=shown?'none':'block';}
-document.getElementById('search').addEventListener('input',filterSubjects);drawButtons();
-</script></body></html>
+
+function goHome(){
+ document.getElementById("notes").style.display="none";
+ document.getElementById("home").style.display="block";
+ document.getElementById("search").value="";
+ searchNotes();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleDark(){
+ document.body.classList.toggle("dark");
+}
+
+function searchNotes(){
+ const q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".subject").forEach(card=>{
+  card.classList.toggle("hidden",!card.innerText.toLowerCase().includes(q));
+ });
+}
+
+</script>
+</body>
+</html>
