@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,50 +11,51 @@
 html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:#f2f6ff;color:#172b4d;line-height:1.6}
 header{background:linear-gradient(125deg,#04183f,#0755b8,#1595e8);color:white;text-align:center;padding:32px 15px}
-header h1{font-size:clamp(25px,5vw,38px);letter-spacing:1px}
-header p{color:#d9eaff;margin-top:5px}
-nav{position:sticky;top:0;z-index:10;background:#061d4d;display:flex;justify-content:center;flex-wrap:wrap;padding:11px;gap:18px}
+header h1{font-size:clamp(25px,5vw,38px)}
+nav{position:sticky;top:0;z-index:10;background:#061d4d;display:flex;justify-content:center;flex-wrap:wrap;padding:12px;gap:17px}
 nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
 nav a:hover{color:#70c7ff}
-.hero{text-align:center;padding:43px 15px;background:linear-gradient(120deg,#dbeafe,#f0f7ff)}
+.hero{text-align:center;padding:42px 15px;background:linear-gradient(120deg,#dbeafe,#f0f7ff)}
 .hero h2{font-size:28px;color:#06428f}
 .hero p{margin:10px 0 20px}
-.btn{border:0;border-radius:8px;padding:11px 17px;background:#0878dc;color:white;font-weight:bold;cursor:pointer}
+.btn{border:0;border-radius:8px;padding:11px 16px;background:#0878dc;color:white;font-weight:bold;cursor:pointer;margin:3px}
 .btn:hover{background:#064b9b}
+.back{background:#344c70}
 .wrap{max-width:1150px;margin:auto;padding:25px 15px}
 .heading{text-align:center;color:#06428f;margin-bottom:22px;font-size:25px}
-.search{width:100%;padding:15px;border:2px solid #c6dafa;border-radius:12px;font-size:16px;margin-bottom:22px;outline:none}
-.search:focus{border-color:#0878dc}
+.search{width:100%;padding:15px;border:2px solid #c6dafa;border-radius:12px;font-size:16px;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
 .card{background:white;padding:20px;border-radius:14px;box-shadow:0 4px 15px #0b367514;border:1px solid #dfebfc}
 .card h3{color:#0755b8;margin-bottom:8px}
-.card p{color:#53657c;font-size:14px;margin-bottom:13px}
-.tag{display:inline-block;background:#e6f1ff;color:#0755b8;border-radius:20px;padding:3px 9px;font-size:12px;margin:3px}
+.card p{color:#53657c;font-size:14px;margin-bottom:10px}
 .subject-card{transition:.2s}
-.subject-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px #0755b82a}
+.subject-card:hover{transform:translateY(-4px)}
+.tag{display:inline-block;background:#e6f1ff;color:#0755b8;border-radius:20px;padding:3px 9px;font-size:12px;margin:3px}
 #study{display:none}
 .study-head{background:linear-gradient(120deg,#08245b,#0878dc);color:white;border-radius:14px;padding:22px;margin-bottom:17px}
-.study-head h2{font-size:23px}
-.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-bottom:18px}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:18px}
 .unit-btn{padding:12px;border:1px solid #b9d4f7;border-radius:9px;background:white;color:#0755b8;font-weight:bold;cursor:pointer}
 .unit-btn.active,.unit-btn:hover{background:#0755b8;color:white}
-.content-box{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 14px #12345b12}
-.content-box h3{color:#0755b8;margin:15px 0 8px}
-.content-box h4{margin:13px 0 5px;color:#183c71}
+.content-box,.quiz-box{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 14px #12345b12}
+.content-box h3{color:#0755b8;margin:16px 0 8px}
+.content-box h4{margin:12px 0 5px;color:#183c71}
 .content-box ul{padding-left:22px}
 .content-box li{margin:6px 0}
-.note-hindi{background:#eff6ff;border-left:4px solid #0878dc;padding:13px;margin:12px 0;border-radius:5px}
+.note{background:#eff6ff;border-left:4px solid #0878dc;padding:14px;margin:12px 0;border-radius:5px}
 .question{background:#f6f9ff;padding:13px;margin:10px 0;border-radius:8px}
-.back{margin-bottom:15px;background:#344c70}
-.quiz-box{background:white;padding:22px;border-radius:14px;max-width:700px;margin:auto;box-shadow:0 4px 15px #12345b12}
+.progress-bg{background:#dce9fa;border-radius:20px;height:12px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:#0878dc;width:0;transition:.3s}
+.small{font-size:13px;color:#687b94}
 .option{display:block;width:100%;text-align:left;margin:9px 0;background:#eaf3ff;color:#12345b;border:1px solid #c5daf8;padding:12px;border-radius:8px;cursor:pointer}
 .option:hover{background:#d5e8ff}
+.option:disabled{cursor:default}
 #quizResult{font-weight:bold;margin:15px 0;color:#0755b8}
 footer{background:#061d4d;color:white;text-align:center;padding:27px;margin-top:35px}
 footer p{color:#d3e5ff}
-.small{font-size:13px;color:#687b94}
 .hidden{display:none!important}
-@media(max-width:550px){nav{gap:12px}nav a{font-size:12px}.wrap{padding:20px 12px}.content-box{padding:15px}}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card,.content-box{animation:appear .35s ease}
+@media(max-width:550px){nav{gap:11px}nav a{font-size:12px}.wrap{padding:19px 12px}.content-box{padding:15px}}
 </style>
 </head>
 <body>
@@ -67,13 +69,15 @@ footer p{color:#d3e5ff}
 <nav>
 <a href="#home">Home</a>
 <a href="#subjects">Subjects</a>
+<a href="#progress">Progress</a>
 <a href="#quiz">Quiz</a>
+<a href="#bookmarks">Bookmarks</a>
 <a href="#about">About</a>
 </nav>
 
 <section class="hero" id="home">
 <h2>Welcome to Satyam Study Hub 🎓</h2>
-<p>Learn in Hindi + English | Complete Semester Syllabus</p>
+<p>Learn in Hindi + English | Complete Semester Learning</p>
 <button class="btn" onclick="goSubjects()">Explore Subjects ↓</button>
 </section>
 
@@ -95,6 +99,22 @@ footer p{color:#d3e5ff}
 <div class="content-box" id="unitContent"></div>
 </section>
 
+<section class="wrap" id="progress">
+<h2 class="heading">📊 My Study Progress</h2>
+<div class="card">
+<h3>Overall Progress</h3>
+<p id="progressText">0 of 30 units completed</p>
+<div class="progress-bg"><div class="progress-fill" id="progressBar"></div></div>
+<div id="subjectProgress"></div>
+<button class="btn" onclick="resetProgress()">Reset Progress</button>
+</div>
+</section>
+
+<section class="wrap" id="bookmarks">
+<h2 class="heading">⭐ My Bookmarks</h2>
+<div class="card" id="bookmarkList">No bookmarked units yet.</div>
+</section>
+
 <section class="wrap" id="quiz">
 <h2 class="heading">🎯 Practice Quiz</h2>
 <div class="quiz-box">
@@ -110,7 +130,8 @@ footer p{color:#d3e5ff}
 <h2 class="heading">👨‍🎓 About Us</h2>
 <div class="card">
 <h3>Satyam Study Hub</h3>
-<p>A student learning platform based on the supplied MSDU first-year syllabus. It brings subject topics, study guidance and practice questions together in one place.</p>
+<p>A student learning platform for MSDU B.E. First Year, Computer Science & Engineering.</p>
+<p>Study in Hindi and English, revise your syllabus and practice with quizzes.</p>
 <p><b>Learn Today • Lead Tomorrow</b></p>
 </div>
 </section>
@@ -124,77 +145,65 @@ footer p{color:#d3e5ff}
 
 <script>
 const subjects=[
-{
-id:"math",name:"Engineering Mathematics-I",code:"BAS103 / BAS203",icon:"📐",hours:"40",
-units:[
-["Unit 1: Matrices", "Elementary transformations; Inverse of a matrix; Rank of matrix; Solution of system of linear equations; Characteristic equation; Cayley-Hamilton Theorem and its application; Linear Dependence and Independence of vectors; Eigen values and Eigen vectors; Complex Matrices; Hermitian, Skew-Hermitian and Unitary Matrices; Applications to Engineering problems."],
+{id:"math",name:"Engineering Mathematics-I",code:"BAS103 / BAS203",icon:"📐",hours:"40",units:[
+["Unit 1: Matrices","Elementary transformations; Inverse of a matrix; Rank of matrix; Solution of system of linear equations; Characteristic equation; Cayley-Hamilton Theorem and its application; Linear Dependence and Independence of vectors; Eigen values and Eigen vectors; Complex Matrices; Hermitian, Skew-Hermitian and Unitary Matrices; Applications to Engineering problems."],
 ["Unit 2: Differential Calculus-I","Successive Differentiation (nth order derivatives); Leibnitz theorem; Curve tracing; Partial derivatives; Inductive Deductive; Euler's Theorem for homogeneous functions; Total derivative; Change of variables."],
 ["Unit 3: Differential Calculus-II","Expansion of functions by Taylor's and Maclaurin's theorems for functions of one and two variables; Maxima and Minima of functions of several variables; Lagrange's method of multipliers; Jacobians; Approximation of errors."],
 ["Unit 4: Multiple Integration","Double integral; Triple integral; Change of order of integration; Change of variables; Beta and Gamma function and their properties; Dirichlet's integral and its applications to area and volume; Liouville's extensions of Dirichlet's integral."],
-["Unit 5: Vector Calculus","Vector differentiation: Gradient, Curl and Divergence and their Physical interpretation; Directional derivatives. Vector Integration: Line integral, Surface integral, Volume integral, Gauss's Divergence theorem, Green's theorem and Stoke's theorem (without proof) and their applications."]
-]},
-{
-id:"physics",name:"Engineering Physics",code:"BAS101 / BAS201",icon:"⚡",hours:"44",
-units:[
+["Unit 5: Vector Calculus","Vector differentiation: Gradient, Curl and Divergence and their Physical interpretation; Directional derivatives. Vector Integration: Line integral, Surface integral, Volume integral, Gauss's Divergence theorem, Green's theorem and Stoke's theorem (without proof) and their applications."]]},
+
+{id:"physics",name:"Engineering Physics",code:"BAS101 / BAS201",icon:"⚡",hours:"44",units:[
 ["Unit 1: Quantum Mechanics","Inadequacy of classical mechanics; Planck's theory of black body radiation (qualitative); Compton effect; de-Broglie concept of matter waves; Davisson and Germer Experiment; Phase velocity and group velocity; Time-dependent and time-independent Schrodinger wave equations; Physical interpretation of wave function; Particle in a one-Dimensional box."],
 ["Unit 2: Electromagnetic Field Theory","Basic concept of Stoke's theorem and Divergence theorem; Basic laws of electricity and magnetism; Continuity equation for current density; Displacement current; Maxwell equations in integral and differential form; Maxwell equations in vacuum and in conducting medium; Poynting vector and Poynting theorem; Plane electromagnetic waves in vacuum and their transverse nature; Relation between electric and magnetic fields of an electromagnetic wave; Plane electromagnetic waves in conducting medium; Skin depth."],
 ["Unit 3: Wave Optics","Coherent sources; Interference in uniform and wedge-shaped thin films; Necessity of extended sources; Newton's Rings and its applications; Introduction to diffraction; Fraunhofer diffraction at single slit and double slit; Absent spectra; Diffraction grating; Spectra with grating; Dispersive power; Resolving power; Rayleigh's criterion of resolution; Resolving power of grating."],
 ["Unit 4: Fiber Optics & Laser","Fiber Optics: Principle and construction of optical fiber; Acceptance angle; Numerical aperture; Acceptance cone; Step index and graded index fibers; Fiber optic communication principle; Attenuation; Dispersion; Application of fiber. Laser: Absorption of radiation; Spontaneous and stimulated emission of radiation; Population inversion; Einstein's Coefficients; Principles of laser action; Solid state Laser (Ruby laser) and Gas Laser (He-Ne laser); Laser applications."],
-["Unit 5: Superconductors and Nano-Materials","Superconductors: Temperature dependence of resistivity in superconducting materials; Meissner effect; Temperature dependence of critical field; Persistent current; Type I and Type II superconductors; High temperature superconductors; Properties and Applications of Super-conductors. Nano-Materials: Introduction and properties of nano materials; Basics concept of Quantum Dots, Quantum wires and Quantum well; Fabrication of nano materials - Top-Down approach (CVD) and Bottom-Up approach (Sol Gel); Properties and Application of nano materials."]
-]},
-{
-id:"c",name:"C Programming",code:"Programming syllabus (Unit 1–5)",icon:"💻",hours:"40",
-units:[
+["Unit 5: Superconductors and Nano-Materials","Superconductors: Temperature dependence of resistivity in superconducting materials; Meissner effect; Temperature dependence of critical field; Persistent current; Type I and Type II superconductors; High temperature superconductors; Properties and Applications of Super-conductors. Nano-Materials: Introduction and properties of nano materials; Basics concept of Quantum Dots, Quantum wires and Quantum well; Fabrication of nano materials - Top-Down approach (CVD) and Bottom-Up approach (Sol Gel); Properties and Application of nano materials."]]},
+
+{id:"c",name:"C Programming",code:"Programming syllabus (Unit 1–5)",icon:"💻",hours:"40",units:[
 ["Unit 1: Computer Fundamentals and C Basics","Introduction to Components of a Computer System: Memory, Processor, I/O Devices, Storage, Operating System; Concept of Assembler, Compiler, Interpreter, Loader and Linker. Idea of Algorithm: Representation of Algorithm, Flowchart, Pseudo Code with Examples, From Algorithms to Programs, Source Code. Programming Basics: Structure of C Program, Writing and Executing the First C Program, Syntax and Logical Errors in Compilation, Object and Executable Code. Components of C Language. Standard I/O in C, Fundamental Data types, Variables and Memory Locations, Storage Classes."],
 ["Unit 2: Expressions and Conditional Branching","Arithmetic Expressions and Precedence; Operators and Expression Using Numeric and Relational Operators; Mixed Operands; Type Conversion; Logical Operators; Bit Operations; Assignment Operator; Operator precedence and associativity. Conditional Branching: Applying if and Switch Statements; Nesting if and Else and Switch."],
 ["Unit 3: Iteration, Loops and Arrays","Iteration and Loops: Use of While, do While and for Loops; Multiple Loop Variables; Use of Break, Goto and Continue Statements. Arrays: Array Notation and Representation; Manipulating Array Elements; Using Multi-Dimensional Arrays; Character Arrays and Strings; Structure, union, Enumerated Data types; Array of Structures; Passing Arrays to Functions."],
 ["Unit 4: Functions and Algorithms","Functions: Introduction; Types of Functions; Functions with Array; Passing Parameters to Functions; Call by Value; Call by Reference; Recursive Functions. Basic of searching and Sorting Algorithms: Searching & Sorting Algorithms (Linear Search, Binary search, Bubble Sort, Insertion and Selection Sort)."],
-["Unit 5: Pointers and File Handling","Pointers: Introduction, Declaration, Applications; Introduction to Dynamic Memory Allocation (Malloc, Calloc, Realloc, Free); String and String functions; Use of Pointers in Self-Referential Structures; Notion of Linked List (No Implementation). File Handling: File I/O Functions; Standard C Preprocessors; Defining and Calling Macros and Command-Line Arguments."]
-]},
-{
-id:"electrical",name:"Fundamentals of Electrical Engineering",code:"BEE101 / BEE201",icon:"🔌",hours:"30",
-units:[
+["Unit 5: Pointers and File Handling","Pointers: Introduction, Declaration, Applications; Introduction to Dynamic Memory Allocation (Malloc, Calloc, Realloc, Free); String and String functions; Use of Pointers in Self-Referential Structures; Notion of Linked List (No Implementation). File Handling: File I/O Functions; Standard C Preprocessors; Defining and Calling Macros and Command-Line Arguments."]]},
+
+{id:"electrical",name:"Fundamentals of Electrical Engineering",code:"BEE101 / BEE201",icon:"🔌",hours:"30",units:[
 ["Unit 1: DC Circuits","Electrical circuit elements (R, L and C); Concept of active and passive elements; Voltage and current sources; Concept of linearity, unilateral and bilateral elements. Kirchhoff's laws; Mesh and nodal methods of analysis."],
 ["Unit 2: Steady State Analysis of Single-Phase AC Circuits","Representation of Sinusoidal waveforms; Average and effective values; Form and peak factors. Analysis of single-phase AC Circuits consisting R-L-C combination (Series and Parallel); Apparent, active and reactive power; Power factor. Concept of Resonance in series and parallel circuits; Bandwidth and quality factor. Three phase balanced circuits; voltage and current relations in star and delta connections."],
 ["Unit 3: Transformers","Magnetic circuits; Ideal and practical transformer; Equivalent circuit; Losses in transformers; Regulation and efficiency."],
 ["Unit 4: Electrical Machines","DC machines: Principle & Construction, Types, EMF equation of generator and torque equation of motor, applications of DC motors (simple numerical problems). Three Phase Induction Motor: Principle & Construction, Types, Slip-torque characteristics, Applications (Numerical problems related to slip only). Single Phase Induction motor: Principle of operation and introduction to methods of starting, applications. Three Phase Synchronous Machines: Principle of operation of alternator and synchronous motor and their applications."],
-["Unit 5: Electrical Installations","Introduction of Switch Fuse Unit (SFU), MCB, ELCB, MCCB, ACB. Types of Wires, Cables and Bus-bars. Fundamentals of earthing and lightning protection. Types of Batteries."]
-]},
-{
-id:"electronics",name:"Fundamentals of Electronics Engineering",code:"BEC101 / BEC201",icon:"🔋",hours:"40",
-units:[
+["Unit 5: Electrical Installations","Introduction of Switch Fuse Unit (SFU), MCB, ELCB, MCCB, ACB. Types of Wires, Cables and Bus-bars. Fundamentals of earthing and lightning protection. Types of Batteries."]]},
+
+{id:"electronics",name:"Fundamentals of Electronics Engineering",code:"BEC101 / BEC201",icon:"🔋",hours:"40",units:[
 ["Unit 1: Semiconductor Diodes","Semiconductor Diode: Depletion layer; V-I characteristics; Ideal and practical Diodes; Diode Equivalent Circuits; Zener Diodes breakdown mechanism (Zener and avalanche). Diode Application: Diode Configuration; Half and Full Wave rectification; Clippers; Clampers; Zener diode as shunt regulator; Voltage-Multiplier Circuits. Special Purpose two terminal Devices: Light-Emitting Diodes; Photo Diodes; Varactor Diodes; Tunnel Diodes."],
 ["Unit 2: Transistors","Bipolar Junction Transistor: Transistor Construction, Operation, Amplification action. Common Base, Common Emitter, Common Collector Configuration. Field Effect Transistor: Construction and Characteristic of JFETs; Transfer Characteristic. MOSFET (MOS) (Depletion and Enhancement) Type; Transfer Characteristic."],
 ["Unit 3: Operational Amplifiers","Operational Amplifiers: Introduction; Op-Amp basic; Practical Op-Amp Circuits (Inverting Amplifier, Non-inverting Amplifier, Unit Follower, Summing Amplifier, Integrator, Differentiator). Differential and Common-Mode Operation; Comparators."],
 ["Unit 4: Digital Electronics","Digital Electronics: Number system & representation; Binary arithmetic; Introduction of Basic and Universal Gates; Using Boolean algebra simplification of Boolean function. K Map Minimization up to 6 Variables."],
-["Unit 5: Communication Engineering","Fundamentals of Communication Engineering: Basics of signal representation and analysis; Electromagnetic spectrum; Elements of a Communication System; Need of modulation and typical applications; Fundamentals of amplitude modulation and demodulation techniques. Introduction to Wireless Communication: Overview of wireless communication; cellular communication; different generations and standards in cellular communication systems; Fundamentals of Satellite & Radar Communication."]
-]},
-{
-id:"soft",name:"Soft Skills",code:"BAS105 / BAS205",icon:"🗣️",hours:"40",
-units:[
+["Unit 5: Communication Engineering","Fundamentals of Communication Engineering: Basics of signal representation and analysis; Electromagnetic spectrum; Elements of a Communication System; Need of modulation and typical applications; Fundamentals of amplitude modulation and demodulation techniques. Introduction to Wireless Communication: Overview of wireless communication; cellular communication; different generations and standards in cellular communication systems; Fundamentals of Satellite & Radar Communication."]]},
+
+{id:"soft",name:"Soft Skills",code:"BAS105 / BAS205",icon:"🗣️",hours:"40",units:[
 ["Unit 1: Applied Grammar and Usage","Transformation of Sentences: Simple, Compound and Complex; Subject-verb agreement; Prefix and Suffix; Antonyms; Synonyms; Homonyms; Homophones; New word Formation; Select word power."],
 ["Unit 2: Listening and Speaking Skills","Active Listening: Meaning and Art of Listening; Traits of a Good Listener; Listening modes; listening and Note taking; Types of Listening; Listening Techniques using Ted Talk Audio listening with script reading; Pronunciation; Speaking style; content and sequencing."],
 ["Unit 3: Reading and Writing Skills","Reading style: Skimming; Scanning; Churning & Assimilation; Effective writing tools and methods: Inductive Deductive; Exposition; Linear; Interrupted; Spatial & Chronological etc; Official and Business Letter writing; Agenda; Notices; Minutes of meeting."],
 ["Unit 4: Presentation and Interaction Skills","Introduction to oral communication; Nuances and Modes of Speech Delivery; Public speaking: confidence, clarity, and fluency. Individual Speaking: Elements; Non verbal Communication: Kinesics, Paralinguistic features of Voice-Dynamics, Proxemics, Chronemics, and Presentation Strategies: planning, preparation, organization, delivery."],
-["Unit 5: Work-place Skills","Leadership qualities; Impact; Communication skills for Leaders: Listening and Responding; Mental health at work place: Managing Stress; Techniques: Application of 4 A's; Avoid; Alter; Access; Adapt."]
-]}
+["Unit 5: Work-place Skills","Leadership qualities; Impact; Communication skills for Leaders: Listening and Responding; Mental health at work place: Managing Stress; Techniques: Application of 4 A's; Avoid; Alter; Access; Adapt."]]}
 ];
 
 let currentSubject=null,currentUnit=0;
+const KEY="satyamHubProgress2026";
+const BOOK="satyamHubBookmarks2026";
+let completed=JSON.parse(localStorage.getItem(KEY)||"[]");
+let bookmarks=JSON.parse(localStorage.getItem(BOOK)||"[]");
 
-function goSubjects(){
-document.getElementById("subjects").scrollIntoView({behavior:"smooth"});
-}
+function goSubjects(){document.getElementById("subjects").scrollIntoView({behavior:"smooth"})}
 
 function renderSubjects(){
-const grid=document.getElementById("subjectGrid");
-grid.innerHTML=subjects.map(s=>`
+document.getElementById("subjectGrid").innerHTML=subjects.map(s=>`
 <div class="card subject-card" data-search="${(s.name+" "+s.code+" "+s.units.map(u=>u.join(" ")).join(" ")).toLowerCase()}">
 <h3>${s.icon} ${s.name}</h3>
 <p><b>Course Code:</b> ${s.code}</p>
-<p>Complete official syllabus with 5 units.</p>
+<p>Complete syllabus with 5 units.</p>
 <span class="tag">5 Units</span><span class="tag">${s.hours} Contact Hours*</span>
-<br><br><button class="btn" onclick="openSubject('${s.id}')">Open Subject →</button>
+<button class="btn" onclick="openSubject('${s.id}')">Open Subject →</button>
 </div>`).join("");
 }
 
@@ -209,42 +218,113 @@ document.getElementById("study").scrollIntoView({behavior:"smooth"});
 }
 
 function renderUnits(){
-const buttons=document.getElementById("unitButtons");
-buttons.innerHTML=currentSubject.units.map((u,i)=>`
-<button class="unit-btn ${i===currentUnit?'active':''}" onclick="selectUnit(${i})">Unit ${i+1}</button>`).join("");
+document.getElementById("unitButtons").innerHTML=currentSubject.units.map((u,i)=>`
+<button class="unit-btn ${i===currentUnit?'active':''}" onclick="selectUnit(${i})">
+Unit ${i+1} ${completed.includes(currentSubject.id+"-"+i)?"✓":""}
+</button>`).join("");
 showUnit();
 }
 
-function selectUnit(i){
-currentUnit=i;
-renderUnits();
-}
+function selectUnit(i){currentUnit=i;renderUnits()}
 
 function showUnit(){
 const unit=currentSubject.units[currentUnit];
 const topics=unit[1].split(";").map(t=>t.trim()).filter(Boolean);
+const id=currentSubject.id+"-"+currentUnit;
+const saved=bookmarks.includes(id);
+
 document.getElementById("unitContent").innerHTML=`
 <h2 style="color:#0755b8">${unit[0]}</h2>
-<p class="small">Official MSDU syllabus topics</p>
+<p class="small">Official syllabus topics | अध्ययन सामग्री</p>
+
 <h3>📖 Topics Covered</h3>
 <ul>${topics.map(t=>`<li>${t}</li>`).join("")}</ul>
-<h3>📝 Study Guidance | अध्ययन कैसे करें</h3>
-<div class="note-hindi">
-<b>English:</b> Study every topic listed above. Understand its definition, principle, important concepts, diagrams, formulas and applications wherever relevant.
+
+<h3>📚 Study Notes | अध्ययन कैसे करें</h3>
+<div class="note">
+<b>English:</b> Study each topic separately. Write its definition, principle, important formulas, diagrams, applications and examples in your notebook. Revise the topics regularly.
 <br><br>
-<b>हिंदी:</b> ऊपर दिए गए सभी टॉपिक्स को क्रम से पढ़ें। उनकी परिभाषा, सिद्धांत, मुख्य बातें, चित्र, सूत्र और उपयोग को समझें।
+<b>हिंदी:</b> हर टॉपिक को अलग-अलग पढ़ें। उसकी परिभाषा, सिद्धांत, महत्वपूर्ण सूत्र, चित्र, उपयोग और उदाहरण अपनी कॉपी में लिखें। नियमित रूप से दोहराएं।
 </div>
-<h3>🎯 Exam Preparation</h3>
+
+<h3>🧠 Topic-wise Revision Checklist</h3>
+${topics.map((t,i)=>`<div class="question">
+<label><input type="checkbox" onchange="saveTopic('${id}-topic${i}',this.checked)" ${localStorage.getItem(id+"-topic"+i)==="true"?"checked":""}> ${t}</label>
+</div>`).join("")}
+
+<h3>📝 Important Practice Questions</h3>
 <div class="question">
-<b>1.</b> Explain the important concepts included in ${unit[0]}.
-<br><b>2.</b> Write definitions and explain the principles of the topics in this unit.
-<br><b>3.</b> Discuss applications and solve relevant numerical problems wherever applicable.
+<b>Q1.</b> Define and explain the main concepts of ${unit[0].replace("Unit "+(currentUnit+1)+": ","")}.<br>
+<b>Q2.</b> Explain the important principles and their applications.<br>
+<b>Q3.</b> Write short notes on any four topics from this unit.<br>
+<b>Q4.</b> Explain relevant formulas, diagrams and numerical methods.
 </div>
-<p class="small">Note: These are general practice prompts, not official or guaranteed exam questions. Detailed topic-wise notes and solved answers can be added as separate study content.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-${currentUnit>0?'<button class="btn" onclick="selectUnit(currentUnit-1)">← Previous Unit</button>':''}
+
+<div class="note">
+<b>Exam Tip:</b> Practice definitions, derivations, diagrams and numerical questions wherever applicable.
+<br><b>परीक्षा टिप:</b> परिभाषा, व्युत्पत्ति, चित्र और संख्यात्मक प्रश्नों का अभ्यास करें।
+</div>
+
+<button class="btn" onclick="markComplete('${id}')">
+${completed.includes(id)?"✓ Unit Completed":"✓ Mark Unit Complete"}
+</button>
+<button class="btn" onclick="toggleBookmark('${id}')">
+${saved?"★ Remove Bookmark":"☆ Bookmark Unit"}
+</button>
+
+<div style="margin-top:15px">
+${currentUnit>0?'<button class="btn back" onclick="selectUnit(currentUnit-1)">← Previous Unit</button>':''}
 ${currentUnit<4?'<button class="btn" onclick="selectUnit(currentUnit+1)">Next Unit →</button>':''}
-</div>`;
+</div>
+<p class="small" style="margin-top:12px">Note: The practice questions are revision prompts, not official or guaranteed examination questions. Detailed solved topic notes will need to be added topic by topic.</p>
+`;
+}
+
+function saveTopic(id,checked){localStorage.setItem(id,checked?"true":"false")}
+
+function markComplete(id){
+if(!completed.includes(id))completed.push(id);
+localStorage.setItem(KEY,JSON.stringify(completed));
+renderUnits();updateProgress();
+}
+
+function toggleBookmark(id){
+if(bookmarks.includes(id))bookmarks=bookmarks.filter(x=>x!==id);
+else bookmarks.push(id);
+localStorage.setItem(BOOK,JSON.stringify(bookmarks));
+renderUnits();renderBookmarks();
+}
+
+function renderBookmarks(){
+const box=document.getElementById("bookmarkList");
+if(!bookmarks.length){box.innerText="No bookmarked units yet.";return}
+box.innerHTML=bookmarks.map(id=>{
+let [sid,index]=id.split("-");
+let s=subjects.find(x=>x.id===sid);
+if(!s)return "";
+return `<div class="question"><b>${s.name}</b><br>${s.units[Number(index)][0]}<br>
+<button class="btn" onclick="openSubject('${sid}');selectUnit(${Number(index)})">Open Unit</button>
+<button class="btn back" onclick="toggleBookmark('${id}')">Remove</button></div>`;
+}).join("");
+}
+
+function updateProgress(){
+let total=30,done=completed.length;
+document.getElementById("progressText").innerText=done+" of "+total+" units completed ("+Math.round(done/total*100)+"%)";
+document.getElementById("progressBar").style.width=(done/total*100)+"%";
+document.getElementById("subjectProgress").innerHTML=subjects.map(s=>{
+let count=completed.filter(x=>x.startsWith(s.id+"-")).length;
+return `<p style="margin-top:12px"><b>${s.name}</b> — ${count}/5 units</p>`;
+}).join("");
+}
+
+function resetProgress(){
+if(confirm("Reset all completed units?")){
+completed=[];
+localStorage.removeItem(KEY);
+updateProgress();
+if(currentSubject)renderUnits();
+}
 }
 
 function closeStudy(){
@@ -260,39 +340,49 @@ card.style.display=card.dataset.search.includes(q)?"block":"none";
 }
 
 const quiz=[
-{q:"What is the determinant of [[a,b],[c,d]]?",o:["ad - bc","ab + cd","a + b + c + d"],a:0},
-{q:"Which theorem is included in Mathematics Unit 5?",o:["Gauss's Divergence theorem","Pythagoras theorem","Bayes theorem"],a:0},
-{q:"What is the full form of LASER?",o:["Light Amplification by Stimulated Emission of Radiation","Light And Sound Energy Radiation","Light Amplified System"],a:0},
-{q:"Which law is used in DC circuit analysis?",o:["Kirchhoff's laws","Newton's laws only","Snell's law"],a:0},
-{q:"Which device is a semiconductor device?",o:["Diode","Wooden switch","Paper"],a:0},
-{q:"Which statement is used for decision making in C?",o:["if","printf","include"],a:0},
-{q:"Which loop is available in C?",o:["while","repeat-until","foreach only"],a:0},
-{q:"Which function is used for formatted output in C?",o:["printf()","scanf()","main()"],a:0},
-{q:"What does MCB stand for?",o:["Miniature Circuit Breaker","Main Current Board","Motor Control Battery"],a:0},
-{q:"Which is a universal logic gate?",o:["NAND","AND only","XOR only"],a:0},
-{q:"What is active listening?",o:["Listening with attention and understanding","Ignoring the speaker","Speaking continuously"],a:0},
-{q:"Which is a type of sentence?",o:["Compound","Voltage","Current"],a:0}
+{q:"What is the determinant of [[a,b],[c,d]]?",o:["ad - bc","ab + cd","a + b + c + d"],a:0,e:"For a 2×2 matrix, determinant = ad - bc."},
+{q:"Which theorem is included in Mathematics Unit 5?",o:["Gauss's Divergence theorem","Pythagoras theorem","Bayes theorem"],a:0,e:"Gauss's Divergence theorem is part of vector calculus."},
+{q:"What is the full form of LASER?",o:["Light Amplification by Stimulated Emission of Radiation","Light And Sound Energy Radiation","Light Amplified System"],a:0,e:"LASER stands for Light Amplification by Stimulated Emission of Radiation."},
+{q:"Which law is used in DC circuit analysis?",o:["Kirchhoff's laws","Newton's laws only","Snell's law"],a:0,e:"Kirchhoff's current and voltage laws are used in circuit analysis."},
+{q:"Which is a semiconductor device?",o:["Diode","Wooden switch","Paper"],a:0,e:"A diode is a semiconductor device."},
+{q:"Which statement is used for decision making in C?",o:["if","printf","include"],a:0,e:"The if statement executes code based on a condition."},
+{q:"Which loop is available in C?",o:["while","repeat-until","foreach only"],a:0,e:"C supports for, while and do-while loops."},
+{q:"Which function is used for formatted output in C?",o:["printf()","scanf()","main()"],a:0,e:"printf() displays formatted output."},
+{q:"What does MCB stand for?",o:["Miniature Circuit Breaker","Main Current Board","Motor Control Battery"],a:0,e:"MCB means Miniature Circuit Breaker."},
+{q:"Which is a universal logic gate?",o:["NAND","AND only","XOR only"],a:0,e:"NAND and NOR are universal gates."},
+{q:"What is active listening?",o:["Listening with attention and understanding","Ignoring the speaker","Speaking continuously"],a:0,e:"Active listening involves attention and understanding."},
+{q:"Which is a type of sentence?",o:["Compound","Voltage","Current"],a:0,e:"A compound sentence contains two or more independent clauses."},
+{q:"What is the SI unit of electric current?",o:["Ampere","Volt","Ohm"],a:0,e:"Electric current is measured in amperes."},
+{q:"Which symbol is used for a single-line comment in C?",o:["//","##","**"],a:0,e:"The double slash begins a single-line comment in C."},
+{q:"Which particle has a negative charge?",o:["Electron","Proton","Neutron"],a:0,e:"An electron carries a negative electric charge."}
 ];
+
 let qi=0,score=0,locked=false;
+
 function loadQuiz(){
 let q=quiz[qi];
 document.getElementById("quizCount").innerText="Question "+(qi+1)+" of "+quiz.length;
 document.getElementById("quizQuestion").innerText=q.q;
-document.getElementById("quizOptions").innerHTML=q.o.map((o,i)=>`<button class="option" onclick="checkAnswer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
+document.getElementById("quizOptions").innerHTML=q.o.map((o,i)=>`
+<button class="option" onclick="checkAnswer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
 document.getElementById("quizResult").innerText="";
 document.getElementById("nextBtn").innerText=qi===quiz.length-1?"Finish Quiz":"Next Question →";
 locked=false;
 }
+
 function checkAnswer(i){
 if(locked)return;
 locked=true;
-if(i===quiz[qi].a){
-score++;
-document.getElementById("quizResult").innerText="✅ Correct Answer!";
-}else{
-document.getElementById("quizResult").innerText="❌ Correct answer: "+quiz[qi].o[quiz[qi].a];
+let q=quiz[qi];
+let correct=i===q.a;
+if(correct)score++;
+document.getElementById("quizResult").innerText=(correct?"✅ Correct! ":"❌ Incorrect. ")+q.e;
+document.querySelectorAll(".option").forEach((b,index)=>{
+b.disabled=true;
+if(index===q.a)b.style.border="2px solid #15945b";
+});
 }
-}
+
 function nextQuestion(){
 if(!locked){
 document.getElementById("quizResult").innerText="Please select an answer first.";
@@ -308,14 +398,17 @@ document.getElementById("nextBtn").innerText="Restart Quiz";
 document.getElementById("nextBtn").onclick=restartQuiz;
 }else loadQuiz();
 }
+
 function restartQuiz(){
 qi=0;score=0;
 document.getElementById("nextBtn").onclick=nextQuestion;
 loadQuiz();
 }
+
 renderSubjects();
 loadQuiz();
+updateProgress();
+renderBookmarks();
 </script>
 </body>
 </html>
-
