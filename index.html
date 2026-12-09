@@ -1,52 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0755b8">
-<title>Satyam Study Hub | MSDU B.E. CSE</title>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082b63"><title>Satyam Study Hub | MSDU</title>
 <style>
-:root{--blue:#0755b8;--navy:#061d4d;--pale:#eaf3ff;--bg:#f4f7fc;--ink:#17243b;--muted:#64748b;--card:#fff;--line:#dce5f1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
-header{background:linear-gradient(130deg,var(--navy),var(--blue));color:white;padding:24px 16px 30px}
-.wrap{max-width:1050px;margin:auto;padding:0 14px}.brand{font-size:25px;font-weight:800}.sub{opacity:.9;font-size:14px}
-.searchbar{display:flex;gap:8px;margin-top:18px}.searchbar input{flex:1;min-width:0;padding:13px;border:0;border-radius:10px;font-size:15px}
-button{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
-.searchbar button{background:#fff;color:var(--navy)}
-main{padding:18px 0 50px}.intro{background:white;padding:16px;border-radius:14px;margin:0 0 16px;box-shadow:0 3px 14px #0b2b5010}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{background:var(--pale);color:var(--navy);padding:5px 10px;border-radius:30px;font-size:12px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px}
-.subject{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 3px 12px #0b2b5008}
-.subject h3{margin:0 0 5px;color:var(--navy);font-size:17px}.code{color:var(--muted);font-size:12px}.subject p{font-size:13px;color:var(--muted);margin:8px 0 12px}
-.unitlist{display:grid;gap:8px;margin-top:10px}.unit{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.unit summary{padding:12px 14px;cursor:pointer;font-weight:700;color:var(--navy);background:#f8fbff}
-.unit summary span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.notes{padding:14px;border-top:1px solid var(--line)}.notes h4{margin:12px 0 5px;color:#0b4a9b}.notes h4:first-child{margin-top:0}
-.notes p{margin:5px 0 10px}.notes ul{padding-left:20px;margin:5px 0 12px}.notes li{margin:4px 0}
-.en{color:#334155}.hi{color:#17243b}.formula{background:#f0f6ff;border-left:4px solid var(--blue);padding:9px 11px;border-radius:7px;margin:8px 0;font-family:Georgia,serif}
-.tag{font-size:11px;background:#edf2f7;border-radius:5px;padding:3px 7px;color:#475569}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar button{font-size:13px}.secondary{background:#e6eef9;color:var(--navy)}
-.empty{display:none;background:white;padding:18px;border-radius:12px;text-align:center;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:560px){header{padding-top:19px}.brand{font-size:22px}.searchbar{flex-direction:column}.searchbar button{padding:12px}}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-<div class="brand">📘 Satyam Study Hub</div>
-<div class="sub">MSDU Azamgarh · B.E. First Year · CSE · Syllabus-based learning</div>
-<div class="searchbar"><input id="search" type="search" placeholder="Search subject, unit or topic..."><button onclick="clearSearch()">Clear</button></div>
-</div></header>
-<main class="wrap">
-<section class="intro">
-<h2 style="margin:0 0 5px">Welcome to your Study Hub</h2>
-<p style="margin:0">Choose a subject, open a unit, and study the topics. Notes use simple English and Hindi explanations. This version organizes the topics visible in the syllabus images you shared.</p>
-<div class="stats"><span class="pill">6 Subjects</span><span class="pill">30 Units</span><span class="pill">Hindi + English</span><span class="pill">Mobile Friendly</span></div>
-<div class="toolbar"><button onclick="openAll(true)">Open all units</button><button class="secondary" onclick="openAll(false)">Close all units</button></div>
-</section>
-<div id="subjects" class="grid"></div><div id="empty" class="empty">No matching topic found. Try another word.</div>
-</main>
-<footer>Satyam Study Hub · Learning made simple · Check your official class notes for any updates to the syllabus.</footer>
+:root{--navy:#082b63;--blue:#1263cf;--pale:#eaf2ff;--bg:#f4f7fc;--ink:#17243b;--muted:#64748b;--line:#dce5f1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#061d49,#1263cf);color:white;padding:20px 15px}
+.wrap{max-width:850px;margin:auto}.brand{font-size:23px;font-weight:800}.sub{font-size:13px;opacity:.9;margin-top:3px}
+main{padding:17px 13px 40px}.welcome{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.welcome h2{font-size:18px;margin:0 0 4px}.welcome p{margin:0;color:var(--muted);font-size:13px}
+.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.subject-btn{background:#fff;color:var(--navy);border:1px solid #d6e2f3;border-radius:12px;padding:13px 11px;text-align:left;min-height:82px;box-shadow:0 2px 7px #082b6310}
+.subject-btn:active,.subject-btn.active{background:var(--pale);border:2px solid var(--blue);padding:12px 10px}
+.subject-btn strong{display:block;font-size:14px;line-height:1.3}.subject-btn small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+#notesPanel{display:none;margin-top:16px}.panel-head{background:var(--navy);color:#fff;border-radius:12px 12px 0 0;padding:13px}
+.panel-head h2{font-size:18px;margin:0}.panel-head p{font-size:12px;margin:3px 0 0;opacity:.9}
+.unit-list{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:9px}
+details.unit{border:1px solid var(--line);border-radius:9px;margin:7px 0;overflow:hidden;background:#fff}
+details.unit summary{padding:12px 11px;cursor:pointer;font-weight:700;color:var(--navy);background:#f8fbff;font-size:14px;list-style:none}
+details.unit summary::-webkit-details-marker{display:none}details.unit summary:after{content:'＋';float:right;color:var(--blue);font-size:17px}details.unit[open] summary:after{content:'−'}
+.notes{padding:12px;border-top:1px solid var(--line);font-size:13px}.notes h4{margin:9px 0 5px;color:#0b4a9b;font-size:14px}.notes h4:first-child{margin-top:0}.notes ul{padding-left:19px;margin:5px 0 12px}.notes li{margin:6px 0}.en{color:#334155}.hi{color:#17243b}.tag{font-size:11px;background:#edf2f7;border-radius:6px;padding:7px;color:#475569}
+.searchbar{display:flex;gap:7px;margin-top:12px}.searchbar input{width:100%;min-width:0;border:0;border-radius:8px;padding:10px;font-size:14px}.searchbar button{border:0;border-radius:8px;padding:9px 12px;background:#fff;color:var(--navy);font-weight:700}
+.empty{display:none;text-align:center;padding:18px;color:var(--muted);background:#fff;border-radius:10px;margin-top:10px}footer{text-align:center;padding:20px 10px;color:var(--muted);font-size:11px}
+@media(max-width:360px){.subject-grid{grid-template-columns:1fr}.brand{font-size:21px}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">📘 Satyam Study Hub</div><div class="sub">MSDU Azamgarh · B.E. First Year · CSE</div>
+<div class="searchbar"><input id="search" type="search" placeholder="Subject ya chapter search karein..."><button onclick="clearSearch()">Clear</button></div></div></header>
+<main class="wrap"><section class="welcome"><h2>Apna subject select karein</h2><p>Har subject ka alag button hai. Button dabane par us subject ke units aur notes khulenge.</p></section>
+<div id="subjectButtons" class="subject-grid"></div><div id="empty" class="empty">Koi result nahi mila. Dusra naam search karein.</div>
+<section id="notesPanel"><div class="panel-head"><h2 id="selectedTitle"></h2><p id="selectedDesc"></p></div><div id="unitList" class="unit-list"></div></section>
+</main><footer>Satyam Study Hub · Simple Hindi + English Notes</footer>
 <script>
 const subjects = [
 {code:"BAS103",name:"Engineering Mathematics-I",desc:"Matrices, differential calculus, multiple integration and vector calculus",units:[
@@ -273,31 +256,19 @@ const subjects = [
 "Workplace well-being is supported by respectful communication, reasonable workload and healthy routines. | स्वस्थ कार्य वातावरण में सम्मान और संतुलित काम जरूरी हैं।",
 "Stress management can include planning tasks, short breaks, seeking support and realistic goals. | काम की योजना और सहायता लेना stress कम करने में मदद कर सकता है।",
 "The syllabus lists the 4 A's: Avoid, Alter, Access, Adapt. Use these as strategies for responding to stressors. | तनाव के कारण के अनुसार इन चार तरीकों पर विचार करें।"]]]}
-];
-
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-const root=document.getElementById('subjects');
-subjects.forEach((s,si)=>{
- const card=document.createElement('section');card.className='subject';card.dataset.search=(s.name+' '+s.code+' '+s.desc+' '+s.units.map(u=>u.join(' ')).join(' ')).toLowerCase();
- let units=s.units.map((u,ui)=>{
-  const topic=u[1].split(';').map(x=>x.trim()).filter(Boolean);
-  const notes=u[2].map((n,i)=>`<li><span class="en">${esc(n.split('|')[0].trim())}</span><br><span class="hi">हिंदी: ${esc(n.split('|')[1]?.trim()||'इस विषय को उदाहरणों के साथ पढ़ें।')}</span></li>`).join('');
-  return `<details class="unit"><summary>${esc(u[0])}<span>${topic.length} syllabus topics · Tap to read notes</span></summary><div class="notes"><h4>📌 Syllabus topics</h4><ul>${topic.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h4>📖 Easy Notes · English + Hindi</h4><ul>${notes}</ul><p class="tag">Study tip: पहले definition समझें, फिर diagram/formula और एक example की practice करें.</p></div></details>`;
- }).join('');
- card.innerHTML=`<div class="code">${esc(s.code)}</div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div class="unitlist">${units}</div>`;
- root.appendChild(card);
-});
-function openAll(v){document.querySelectorAll('details.unit').forEach(d=>d.open=v)}
-function clearSearch(){document.getElementById('search').value='';filterSubjects()}
-function filterSubjects(){
- const q=document.getElementById('search').value.toLowerCase().trim();let count=0;
- document.querySelectorAll('.subject').forEach(card=>{
-  let visible=!q||card.dataset.search.includes(q);
-  card.style.display=visible?'block':'none';
-  if(visible){count++;card.querySelectorAll('details.unit').forEach(d=>{d.style.display=!q||d.textContent.toLowerCase().includes(q)?'block':'none';if(q&&d.style.display==='block')d.open=true;});}
- });
- document.getElementById('empty').style.display=count?'none':'block';
+]
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const buttonBox=document.getElementById('subjectButtons');let selected=-1;
+function drawButtons(){
+ buttonBox.innerHTML='';
+ subjects.forEach((s,i)=>{const b=document.createElement('button');b.className='subject-btn'+(selected===i?' active':'');b.innerHTML=`<strong>${esc(s.name)}</strong><small>${esc(s.code)} · ${s.units.length} Units</small>`;b.onclick=()=>showSubject(i);buttonBox.appendChild(b);});
 }
-document.getElementById('search').addEventListener('input',filterSubjects);
-</script>
-</body></html>
+function showSubject(i){selected=i;const s=subjects[i];document.getElementById('selectedTitle').textContent=s.name;document.getElementById('selectedDesc').textContent=s.code+' · '+s.desc;
+ const list=document.getElementById('unitList');list.innerHTML='';
+ s.units.forEach(u=>{const d=document.createElement('details');d.className='unit';const topics=u[1].split(';').map(x=>x.trim()).filter(Boolean);const notes=(u[2]||[]).map(n=>{const parts=n.split('|');return `<li><span class="en">${esc(parts[0].trim())}</span>${parts[1]?`<br><span class="hi">हिंदी: ${esc(parts[1].trim())}</span>`:''}</li>`}).join('');d.innerHTML=`<summary>${esc(u[0])}</summary><div class="notes"><h4>📌 Syllabus Topics</h4><ul>${topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h4>📖 Easy Notes · English + Hindi</h4><ul>${notes}</ul><div class="tag">Study tip: Pehle definition samjhein, phir formula aur example practice karein.</div></div>`;list.appendChild(d);});
+ document.getElementById('notesPanel').style.display='block';drawButtons();document.getElementById('notesPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function clearSearch(){document.getElementById('search').value='';filterSubjects();}
+function filterSubjects(){const q=document.getElementById('search').value.toLowerCase().trim();let shown=0;[...buttonBox.children].forEach((b,i)=>{const s=subjects[i];const hay=(s.name+' '+s.code+' '+s.desc+' '+s.units.map(u=>u.join(' ')).join(' ')).toLowerCase();b.style.display=!q||hay.includes(q)?'block':'none';if(b.style.display!=='none')shown++;});document.getElementById('empty').style.display=shown?'none':'block';}
+document.getElementById('search').addEventListener('input',filterSubjects);drawButtons();
+</script></body></html>
